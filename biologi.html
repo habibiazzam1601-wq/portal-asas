@@ -56,6 +56,8 @@
     --spec-grid: #EDF2EE;
     --spec-ink: #1A241E;
     --spec-muted: #5C6B62;
+    --svg-blue: #1D4ED8;
+    --svg-red: #BE123C;
     color-scheme: light;
   }
 
@@ -86,6 +88,8 @@
     --spec-grid: #1B2621;
     --spec-ink: #E7EFEA;
     --spec-muted: #93A69B;
+    --svg-blue: #60A5FA;
+    --svg-red: #FB7185;
     color-scheme: dark;
   }
 
@@ -152,17 +156,17 @@
     padding: 10px var(--pad);
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
   }
   .pill {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    padding: 6px 13px;
+    padding: 5px 10px;
     border-radius: 999px;
     background: var(--paper);
     border: 1.5px solid var(--line);
-    font-size: 13px;
+    font-size: 12.5px;
     font-weight: 700;
     white-space: nowrap;
     cursor: pointer;
@@ -177,7 +181,7 @@
   .toc {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 5px;
     overflow-x: auto;
     scrollbar-width: none;
     flex: 1;
@@ -188,12 +192,12 @@
     --b: var(--a);
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    padding: 6px 12px;
+    gap: 5px;
+    padding: 4px 8px;
     border-radius: 999px;
     background: var(--paper);
     border: 1.5px solid var(--line);
-    font-size: 12.5px;
+    font-size: 11.5px;
     font-weight: 700;
     white-space: nowrap;
     color: var(--muted);
@@ -851,6 +855,12 @@
     gap: 7px;
     margin-top: 6px;
   }
+  .bp-step {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    max-width: 100%;
+  }
   .bp-node {
     display: inline-flex;
     flex-direction: column;
@@ -1018,6 +1028,12 @@
   }
   .specimen-canvas.has-sel svg [data-part] {
     opacity: 0.42;
+  }
+  html[data-theme="dark"] .specimen-canvas.has-sel svg [data-part]:not(.part-active) {
+    opacity: 0.58;
+  }
+  html[data-theme="dark"] .specimen-canvas.has-sel svg [data-part]:not(.part-active) text {
+    fill: var(--spec-ink) !important;
   }
   .specimen-canvas.has-sel svg [data-part].part-active {
     opacity: 1;
@@ -1301,6 +1317,204 @@
     .tcard-toprow { flex-direction: column; }
     .tcard-body { padding: 16px; }
   }
+
+  /* ---------- 10x Study Tools: Occlusion, Flashcard, Lab Sim & Print ---------- */
+  .specimen-canvas.occlusion-on svg text {
+    filter: blur(5.5px);
+    opacity: 0.14;
+    transition: filter .2s ease, opacity .2s ease;
+  }
+  .specimen-canvas.occlusion-on svg [data-part]:hover text,
+  .specimen-canvas.occlusion-on svg [data-part].part-active text {
+    filter: none;
+    opacity: 1;
+  }
+  .atlas-quiz-btn.active {
+    background: var(--trap) !important;
+    border-color: var(--trap) !important;
+    color: #fff !important;
+  }
+  html[data-theme="dark"] .atlas-quiz-btn.active { color: #0D1210 !important; }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .fc-launch-btn, .lab-launch-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 15px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    border: 1.5px solid var(--line);
+    transition: transform .15s ease, border-color .15s ease, background .15s ease;
+  }
+  .fc-launch-btn {
+    background: var(--a);
+    border-color: var(--a);
+    color: #fff;
+  }
+  html[data-theme="dark"] .fc-launch-btn { color: #0D1210; }
+  .lab-launch-btn {
+    background: color-mix(in srgb, var(--b5) 12%, var(--paper));
+    border-color: color-mix(in srgb, var(--b5) 40%, var(--line));
+    color: var(--b5);
+  }
+  .fc-launch-btn:hover, .lab-launch-btn:hover { transform: translateY(-1px); }
+
+  .bab-footer-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+  }
+  .bab-nav-btn {
+    padding: 8px 15px;
+    border-radius: 999px;
+    border: 1.5px solid var(--line);
+    background: var(--paper);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--fg-2);
+    cursor: pointer;
+  }
+  .bab-nav-btn:hover { border-color: var(--b); color: var(--b); }
+
+  /* Modal Shared (Flashcard & Lab Sim) */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 15, 12, 0.58);
+    backdrop-filter: blur(4px);
+    z-index: 90;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-box {
+    width: min(720px, 100%);
+    max-height: 90vh;
+    overflow-y: auto;
+    background: var(--paper);
+    border: 1.5px solid var(--line);
+    border-radius: 22px;
+    padding: 22px;
+    box-shadow: 0 24px 60px rgba(0,0,0,.28);
+    display: grid;
+    gap: 14px;
+  }
+  .modal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1.5px solid var(--line);
+    padding-bottom: 12px;
+  }
+  .modal-head h3 { margin: 0; font-size: 18px; font-weight: 800; }
+  .fc-filters { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .fc-card {
+    background: var(--surface);
+    border: 1.5px solid var(--line);
+    border-radius: 18px;
+    padding: 22px;
+    min-height: 240px;
+    display: grid;
+    gap: 12px;
+    cursor: pointer;
+    transition: border-color .18s ease;
+  }
+  .fc-card:hover { border-color: var(--a); }
+  .fc-front-title { font-size: 19px; font-weight: 800; line-height: 1.35; margin: 0; }
+  .fc-analogy {
+    padding: 10px 13px;
+    border-radius: 12px;
+    background: var(--paper);
+    border: 1.5px solid var(--line);
+    font-size: 13.5px;
+  }
+  .fc-back {
+    display: none;
+    border-top: 1.5px dashed var(--line-strong);
+    padding-top: 14px;
+    gap: 10px;
+  }
+  .fc-card.flipped .fc-back { display: grid; }
+  .fc-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  /* Lab Simulators */
+  .lab-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+  .lab-tabs .bab-view-btn.active { background: var(--a); border-color: var(--a); color: #fff; }
+  html[data-theme="dark"] .lab-tabs .bab-view-btn.active { color: #0D1210; }
+  .lab-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .lab-panel {
+    background: var(--surface);
+    border: 1.5px solid var(--line);
+    border-radius: 16px;
+    padding: 14px;
+    display: grid;
+    gap: 10px;
+  }
+  .lab-select, .lab-range { width: 100%; }
+  .lab-select {
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: var(--paper);
+    font-weight: 700;
+  }
+  .lab-verdict {
+    padding: 12px 14px;
+    border-radius: 14px;
+    border: 1.5px solid var(--line);
+    font-size: 14px;
+    line-height: 1.55;
+  }
+  .lab-verdict.ok {
+    background: color-mix(in srgb, var(--tip) 12%, var(--paper));
+    border-color: var(--tip);
+  }
+  .lab-verdict.bad {
+    background: color-mix(in srgb, var(--danger) 12%, var(--paper));
+    border-color: var(--danger);
+  }
+  .serum-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .serum-drop {
+    text-align: center;
+    padding: 8px 12px;
+    border-radius: 12px;
+    background: var(--paper);
+    border: 1.5px solid var(--line);
+    min-width: 92px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  @media (max-width: 640px) { .lab-grid { grid-template-columns: 1fr; } }
+
+  @media print {
+    .topnav, .drawer, .drawer-backdrop, .tools-bar, .peta, .guide-grid,
+    .hero-actions, .paham-btn, .subtabs, .sec-mode-pills, .bab-footer-nav,
+    .modal-backdrop, .quiz-score-banner, .quiz-panel { display: none !important; }
+    body { background: #fff !important; color: #000 !important; font-size: 12pt; }
+    .tcard { break-inside: avoid; border-color: #ccc !important; box-shadow: none !important; }
+    .tabpanel { display: block !important; }
+  }
 </style>
 </head>
 <body>
@@ -1308,13 +1522,13 @@
 <nav class="topnav" id="top" aria-label="Navigasi Bab Biologi">
   <div class="nav-in">
     <a class="pill" href="index.html" id="portal-back-link">&larr; Portal</a>
-    <button class="pill idx-drawer-btn" type="button" id="open-drawer-btn">Daftar 40 Indikator</button>
+    <button class="pill idx-drawer-btn" type="button" id="open-drawer-btn">40 Indikator</button>
     <div class="toc" id="toc">
       <a href="#bab-1" data-id="bab-1" style="--b:var(--b1)"><span class="n">Bab 1</span><span>Sel &amp; Transpor</span><span class="st"></span></a>
       <a href="#bab-2" data-id="bab-2" style="--b:var(--b2)"><span class="n">Bab 2</span><span>Pembelahan Sel</span><span class="st"></span></a>
       <a href="#bab-3" data-id="bab-3" style="--b:var(--b3)"><span class="n">Bab 3</span><span>Metabolisme</span><span class="st"></span></a>
-      <a href="#bab-4" data-id="bab-4" style="--b:var(--b4)"><span class="n">Bab 4</span><span>Sistem Gerak &amp; Saraf</span><span class="st"></span></a>
-      <a href="#bab-5" data-id="bab-5" style="--b:var(--b5)"><span class="n">Bab 5</span><span>Sistem Sirkulasi</span><span class="st"></span></a>
+      <a href="#bab-4" data-id="bab-4" style="--b:var(--b4)"><span class="n">Bab 4</span><span>Gerak &amp; Saraf</span><span class="st"></span></a>
+      <a href="#bab-5" data-id="bab-5" style="--b:var(--b5)"><span class="n">Bab 5</span><span>Sirkulasi</span><span class="st"></span></a>
     </div>
     <div class="nav-r">
       <span class="prog-chip" id="nav-prog-chip" title="Progres penguasaan 40 indikator">0/40</span>
@@ -1354,6 +1568,10 @@
       <span>Indikator dikuasai: <b id="hero-prog-text">0 / 40</b></span>
       <button class="link-btn" id="btn-reset-prog" type="button">Reset tanda paham</button>
     </div>
+    <div class="hero-actions">
+      <button type="button" class="fc-launch-btn" id="open-flashcard-btn">&#9889; Mode Flashcard Kilat (40 Indikator)</button>
+      <button type="button" class="lab-launch-btn" id="open-lab-btn">&#129514; Lab Simulasi Darah &amp; Tensi</button>
+    </div>
   </header>
 
   <div class="peta" id="peta-bab">
@@ -1384,7 +1602,7 @@
   <div class="tools-bar">
     <label class="search">
       <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg>
-      <input id="q-all" type="search" placeholder="Cari nomor indikator (1–40), organel, enzim, hormon, atau penyakit (misal: mitokondria, osmosis, Krebs, sarkomer, Botox, Rhesus)..." aria-label="Cari materi biologi">
+      <input id="q-all" type="search" placeholder="Cari nomor (1–40), organel, enzim, atau penyakit... [Tekan Ctrl+K atau /]" aria-label="Cari materi biologi">
     </label>
     <div class="tag-filters" id="tag-filters">
       <button type="button" class="tf-btn active" data-tf="all">Semua</button>
@@ -1397,6 +1615,121 @@
   <div class="empty-search" id="empty-all">Tidak ada indikator yang cocok dengan filter/pencarianmu.</div>
 
   <main class="content" id="main-content"></main>
+
+  <!-- Modal Mode Flashcard Kilat -->
+  <div class="modal-backdrop" id="fc-backdrop" role="dialog" aria-modal="true" aria-label="Mode Flashcard Kilat">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <span class="label">Active Recall &middot; 40 Indikator</span>
+          <h3>&#9889; Mode Flashcard Kilat</h3>
+        </div>
+        <button type="button" class="drawer-close" id="close-fc-btn" aria-label="Tutup Flashcard">&times;</button>
+      </div>
+      <div class="fc-filters" id="fc-filters">
+        <button type="button" class="tf-btn active" data-fc-filter="all">Semua</button>
+        <button type="button" class="tf-btn" data-fc-filter="unmastered">Belum Paham</button>
+        <button type="button" class="tf-btn" data-fc-filter="1">Bab 1</button>
+        <button type="button" class="tf-btn" data-fc-filter="2">Bab 2</button>
+        <button type="button" class="tf-btn" data-fc-filter="3">Bab 3</button>
+        <button type="button" class="tf-btn" data-fc-filter="4">Bab 4</button>
+        <button type="button" class="tf-btn" data-fc-filter="5">Bab 5</button>
+        <button type="button" class="q-reset-btn" id="fc-shuffle-btn" style="margin-left:auto;">&#128256; Acak</button>
+      </div>
+      <div class="fc-card" id="fc-card" tabindex="0">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <span class="label" id="fc-meta">BAB 1 &middot; NO. 1</span>
+          <span class="label" id="fc-counter">1 / 35</span>
+        </div>
+        <h4 class="fc-front-title" id="fc-title">Judul Indikator</h4>
+        <div class="fc-analogy" id="fc-analogy">Analogi &amp; Fokus Konsep</div>
+        <div style="font-size:12.5px;color:var(--muted);text-align:center;" id="fc-tap-hint">Klik kartu atau tekan <code>Space</code> untuk buka jawaban</div>
+        <div class="fc-back" id="fc-back">
+          <div><strong class="label" style="color:var(--tip);">Inti Logika Feynman</strong><ul id="fc-feynman" style="margin:6px 0 0;padding-left:18px;font-size:13.8px;"></ul></div>
+          <div class="insp-damage" id="fc-trap"></div>
+        </div>
+      </div>
+      <div class="fc-actions">
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="q-reset-btn" id="fc-prev-btn">&larr; Prev</button>
+          <button type="button" class="q-reset-btn" id="fc-next-btn">Next &rarr;</button>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="q-reset-btn" id="fc-again-btn">&#128260; Belum Hafal</button>
+          <button type="button" class="q-check-btn" id="fc-know-btn" style="background:var(--tip);">&#10003; Sudah Paham</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Lab Simulasi Darah & Tensi -->
+  <div class="modal-backdrop" id="lab-backdrop" role="dialog" aria-modal="true" aria-label="Lab Simulasi Darah dan Tensi">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <span class="label">Simulasi Klinis Bab 5 &middot; Indikator 34–40</span>
+          <h3>&#129514; Lab Simulasi Darah &amp; Tensi</h3>
+        </div>
+        <button type="button" class="drawer-close" id="close-lab-btn" aria-label="Tutup Lab">&times;</button>
+      </div>
+      <div class="lab-tabs">
+        <button type="button" class="bab-view-btn active" data-lab-tab="blood">Uji Golongan Darah &amp; Transfusi</button>
+        <button type="button" class="bab-view-btn" data-lab-tab="vitals">Cek Tensi &amp; Hasil Lab</button>
+      </div>
+      <div id="lab-pane-blood" style="display:grid;gap:12px;">
+        <div class="lab-grid">
+          <div class="lab-panel">
+            <span class="label">1. Darah Pendonor</span>
+            <select class="lab-select" id="sim-donor">
+              <option value="O-">O- (Donor Universal)</option>
+              <option value="O+">O+</option>
+              <option value="A-">A-</option>
+              <option value="A+" selected>A+</option>
+              <option value="B-">B-</option>
+              <option value="B+">B+</option>
+              <option value="AB-">AB-</option>
+              <option value="AB+">AB+</option>
+            </select>
+            <div class="serum-row" id="sim-serum-drops"></div>
+          </div>
+          <div class="lab-panel">
+            <span class="label">2. Pasien Resipien</span>
+            <select class="lab-select" id="sim-recip">
+              <option value="O-">O-</option>
+              <option value="O+">O+</option>
+              <option value="A-">A-</option>
+              <option value="A+">A+</option>
+              <option value="B-">B-</option>
+              <option value="B+" selected>B+</option>
+              <option value="AB-">AB-</option>
+              <option value="AB+">AB+ (Resipien Universal)</option>
+            </select>
+            <div id="sim-blood-info" style="font-size:13px;color:var(--fg-2);"></div>
+          </div>
+        </div>
+        <div class="lab-verdict" id="sim-blood-verdict"></div>
+      </div>
+      <div id="lab-pane-vitals" style="display:none;gap:12px;">
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="tf-btn active" data-vital-preset="normal">Normal Sehat</button>
+          <button type="button" class="tf-btn" data-vital-preset="htn">Hipertensi + Aterosklerosis</button>
+          <button type="button" class="tf-btn" data-vital-preset="dbd">Anemia / Risiko DBD</button>
+        </div>
+        <div class="lab-grid">
+          <div class="lab-panel">
+            <label>Sistol: <b id="v-sys-lbl">115</b> mmHg <input type="range" class="lab-range" id="v-sys" min="85" max="185" value="115"></label>
+            <label>Diastol: <b id="v-dia-lbl">75</b> mmHg <input type="range" class="lab-range" id="v-dia" min="55" max="115" value="75"></label>
+            <label>Kolesterol LDL: <b id="v-ldl-lbl">95</b> mg/dL <input type="range" class="lab-range" id="v-ldl" min="60" max="220" value="95"></label>
+          </div>
+          <div class="lab-panel">
+            <label>Hemoglobin (Hb): <b id="v-hb-lbl">14.2</b> g/dL <input type="range" class="lab-range" id="v-hb" min="7" max="17" step="0.2" value="14.2"></label>
+            <label>Trombosit: <b id="v-plt-lbl">250</b> ribu/&mu;L <input type="range" class="lab-range" id="v-plt" min="40" max="420" step="5" value="250"></label>
+          </div>
+        </div>
+        <div class="lab-verdict" id="sim-vital-verdict"></div>
+      </div>
+    </div>
+  </div>
 
   <footer>
     <span class="label">Biologi Kelas XI &middot; Portal Belajar ASAS 2026–2027</span>
@@ -1673,7 +2006,8 @@
       '<g data-part="mitokondria"' + pCls(activePart, 'mitokondria') + '><ellipse cx="346" cy="214" rx="26" ry="12" fill="#FECDD3" stroke="#BE123C" stroke-width="2"/><path d="M328,214 C336,206 344,222 352,206 C358,218 364,212 366,214" fill="none" stroke="#9F1239" stroke-width="1.6"/></g>' +
       /* Golgi */
       '<g data-part="golgi"' + pCls(activePart, 'golgi') + '><path d="M236,212 Q260,220 282,212 M238,220 Q260,227 280,220" fill="none" stroke="#D97706" stroke-width="4" stroke-linecap="round"/></g>' +
-      '<text x="260" y="262" text-anchor="middle" font-size="11.5" fill="var(--spec-muted)">Tiga Serangkai Tumbuhan: Dinding Selulosa + Kloroplas + Vakuola Sentral (+ tetap punya Mitokondria!)</text>' +
+      '<text x="260" y="253" text-anchor="middle" font-size="10.5" fill="var(--spec-muted)">Tiga Serangkai Tumbuhan: Dinding Selulosa + Kloroplas + Vakuola Sentral</text>' +
+      '<text x="260" y="268" text-anchor="middle" font-size="10" fill="var(--spec-muted)">(+ tetap punya Mitokondria untuk respirasi sel!)</text>' +
     '</svg>';
   };
 
@@ -2924,14 +3258,14 @@
       '</svg>';
     }
     return '<svg viewBox="0 0 520 275">' +
-      '<text x="260" y="23" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--spec-ink)">Atlas Jantung (Posisi Anatomis: Kiri Gambar = KANAN CO₂ · Kanan Gambar = KIRI O₂)</text>' +
+      '<text x="260" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="var(--spec-ink)">Atlas Jantung (Posisi Anatomis: Kiri Gambar = KANAN CO₂ · Kanan Gambar = KIRI O₂)</text>' +
       /* Pembuluh Pangkal Atas */
-      '<path d="M168,42 L168,86" stroke="#2563EB" stroke-width="14" stroke-linecap="round"/>' +
-      '<text x="122" y="54" font-size="9.5" font-weight="700" fill="#1D4ED8">Vena Kava</text>' +
-      '<path d="M268,84 C268,38 332,38 332,74" fill="none" stroke="#DC2626" stroke-width="14" stroke-linecap="round"/>' +
-      '<text x="358" y="48" font-size="10" font-weight="800" fill="#B91C1C">Aorta (O₂)</text>' +
-      '<path d="M236,88 L204,46" stroke="#3B82F6" stroke-width="11" stroke-linecap="round"/>' +
-      '<text x="220" y="39" text-anchor="middle" font-size="9" font-weight="700" fill="#1E40AF">Arteri Pulmonalis (CO₂!)</text>' +
+      '<path d="M168,48 L168,86" stroke="#2563EB" stroke-width="14" stroke-linecap="round"/>' +
+      '<text x="150" y="58" text-anchor="end" font-size="9.5" font-weight="700" fill="var(--svg-blue)">Vena Kava</text>' +
+      '<path d="M268,84 C268,44 332,44 332,74" fill="none" stroke="#DC2626" stroke-width="14" stroke-linecap="round"/>' +
+      '<text x="352" y="54" font-size="10" font-weight="800" fill="var(--svg-red)">Aorta (O₂)</text>' +
+      '<path d="M236,88 L206,52" stroke="#3B82F6" stroke-width="11" stroke-linecap="round"/>' +
+      '<text x="218" y="36" text-anchor="middle" font-size="9" font-weight="700" fill="var(--svg-blue)">Arteri Pulmonalis (CO₂!)</text>' +
       /* Atrium Kanan (Kiri Atas) */
       '<g data-part="atrium_kanan"' + pCls(activePart, 'atrium_kanan') + '>' +
         '<path d="M138,84 L236,84 L236,136 L138,136 C126,118 126,98 138,84 Z" fill="#BFDBFE" stroke="#1D4ED8" stroke-width="2.4"/>' +
@@ -2941,7 +3275,8 @@
       '<g data-part="atrium_kiri"' + pCls(activePart, 'atrium_kiri') + '>' +
         '<path d="M254,84 L352,84 C366,98 366,118 352,136 L254,136 Z" fill="#FECDD3" stroke="#BE123C" stroke-width="2.4"/>' +
         '<text x="304" y="114" text-anchor="middle" font-size="10.5" font-weight="800" fill="#881337">Atrium Kiri</text>' +
-        '<text x="418" y="108" font-size="9.5" font-weight="700" fill="#BE123C">← Vena Pulmonalis (O₂!)</text>' +
+        '<text x="372" y="102" font-size="9" font-weight="700" fill="var(--svg-red)">← Vena Pulmonalis</text>' +
+        '<text x="382" y="114" font-size="9" font-weight="700" fill="var(--svg-red)">(O₂ segar!)</text>' +
       '</g>' +
       /* Ventrikel Kanan */
       '<g data-part="ventrikel_kanan"' + pCls(activePart, 'ventrikel_kanan') + '>' +
@@ -2952,17 +3287,18 @@
       /* Ventrikel Kiri (Miokardium Paling Tebal!) */
       '<g data-part="ventrikel_kiri"' + pCls(activePart, 'ventrikel_kiri') + '>' +
         '<path d="M254,142 L356,142 C348,194 306,226 254,230 Z" fill="#FCA5A5" stroke="#991B1B" stroke-width="8"/>' +
-        '<text x="298" y="176" text-anchor="middle" font-size="10" font-weight="800" fill="#7F1D1D">Ventrikel Kiri</text>' +
-        '<text x="298" y="190" text-anchor="middle" font-size="8.5" font-weight="700" fill="#991B1B">(Dinding PALING TEBAL!)</text>' +
+        '<text x="298" y="164" text-anchor="middle" font-size="9.5" font-weight="800" fill="#7F1D1D">Ventrikel Kiri</text>' +
+        '<text x="294" y="177" text-anchor="middle" font-size="7.5" font-weight="700" fill="#7F1D1D">(Dinding</text>' +
+        '<text x="290" y="187" text-anchor="middle" font-size="7.5" font-weight="700" fill="#7F1D1D">PALING TEBAL!)</text>' +
       '</g>' +
       /* Katup Jantung */
       '<g data-part="katup_jantung"' + pCls(activePart, 'katup_jantung') + '>' +
         '<path d="M170,136 L184,150 M202,136 L190,150" stroke="#0F172A" stroke-width="3" stroke-linecap="round"/>' +
         '<path d="M286,136 L298,150 M318,136 L306,150" stroke="#0F172A" stroke-width="3" stroke-linecap="round"/>' +
-        '<text x="92" y="146" text-anchor="middle" font-size="9" font-weight="700" fill="#0F172A">Trikuspid (3)</text>' +
-        '<text x="412" y="146" text-anchor="middle" font-size="9" font-weight="700" fill="#0F172A">Bikuspid/Mitral (2)</text>' +
+        '<text x="92" y="146" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--spec-ink)">Trikuspid (3)</text>' +
+        '<text x="422" y="146" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--spec-ink)">Bikuspid/Mitral (2)</text>' +
       '</g>' +
-      '<text x="260" y="256" text-anchor="middle" font-size="11.5" fill="var(--spec-muted)">Pengecualian Paru: Arteri Pulmonalis bawa CO₂ · Vena Pulmonalis bawa O₂ segar!</text>' +
+      '<text x="260" y="258" text-anchor="middle" font-size="11" fill="var(--spec-muted)">Pengecualian Paru: Arteri Pulmonalis bawa CO₂ · Vena Pulmonalis bawa O₂ segar!</text>' +
     '</svg>';
   };
 
@@ -6075,8 +6411,10 @@
     if (ind.flow && ind.flow.steps && ind.flow.steps.length) {
       out += '<div class="biopath-box"><span class="blk-label">' + escHtml(ind.flow.title) + '</span><div class="biopath-flow">';
       ind.flow.steps.forEach(function (st, idx) {
+        out += '<div class="bp-step">';
         if (idx > 0) out += '<span class="bp-arrow" aria-hidden="true">&rarr;</span>';
         out += '<div class="bp-node"><span class="bp-loc">' + escHtml(st.loc) + '</span><span>' + escHtml(st.text) + '</span></div>';
+        out += '</div>';
       });
       out += '</div></div>';
     }
@@ -6144,7 +6482,7 @@
     } else {
       topbar += '<span class="mode-lbl">Atlas Anatomi Interaktif</span>';
     }
-    topbar += '<span class="label">Klik organel/bagian untuk Zoom</span></div>';
+    topbar += '<div style="display:flex;align-items:center;gap:8px;"><button type="button" class="mode-btn atlas-quiz-btn" data-toggle-occlusion="' + uid + '" title="Sembunyikan label gambar untuk uji hafalan">&#128065; Uji Label</button><span class="label">Klik organel untuk Zoom</span></div></div>';
 
     var pills = '<div class="part-pills"><span class="mode-lbl">Inspektor Bagian:</span>';
     (atl.parts || []).forEach(function (p) {
@@ -6407,10 +6745,14 @@
         '</article>';
       });
 
-      /* CTA Lompat ke Latihan Soal Bab */
+      /* CTA Lompat ke Latihan Soal Bab + Navigasi Antar Bab */
       html += '<div class="quiz-score-banner" style="margin-top:4px;">' +
           '<div><b>Selesai mempelajari Indikator ' + escHtml(ch.indRange) + '?</b><div style="font-size:13.5px;color:var(--muted);">Uji kesiapanmu dengan 5 soal analisis HOTS &amp; PG Kompleks (MCMA) khusus ' + escHtml(ch.code) + '.</div></div>' +
           '<button type="button" class="q-check-btn" data-bab-view="quiz" data-bab="' + ch.id + '" data-scroll-bab="1">Kerjakan 5 Soal ' + escHtml(ch.code) + ' &rarr;</button>' +
+        '</div>' +
+        '<div class="bab-footer-nav">' +
+          (ch.id > 1 ? '<button type="button" class="bab-nav-btn" data-jump-bab="' + (ch.id - 1) + '">&larr; Bab ' + (ch.id - 1) + '</button>' : '<span></span>') +
+          (ch.id < BIO_CHAPTERS.length ? '<button type="button" class="bab-nav-btn" data-jump-bab="' + (ch.id + 1) + '">Lanjut ke Bab ' + (ch.id + 1) + ' &rarr;</button>' : '<span></span>') +
         '</div>' +
       '</div>' +
       '<div class="quiz-panel" id="quiz-bab-' + ch.id + '">' + renderBabQuiz(ch.id) + '</div>' +
@@ -6921,6 +7263,12 @@
     for (var i = 0; i < links.length; i++) {
       links[i].classList.toggle('active', links[i].getAttribute('data-id') === activeId);
     }
+    var navEl = document.getElementById('top');
+    if (navEl) {
+      var docH = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      var pct = Math.min(100, Math.max(0, (window.scrollY / docH) * 100));
+      navEl.style.setProperty('--p', pct.toFixed(1) + '%');
+    }
   }
   window.addEventListener('scroll', function () {
     if (!spyTicking) {
@@ -6955,6 +7303,280 @@
       switchBabView(qBab || 1, 'quiz', false);
     }
   } catch (e) {}
+
+  /* ==================== 10x STUDY TOOLS: OCCLUSION, FLASHCARD, LAB SIM, SHORTCUTS ==================== */
+  document.addEventListener('click', function (ev) {
+    var occBtn = ev.target.closest('[data-toggle-occlusion]');
+    if (occBtn) {
+      var u = occBtn.getAttribute('data-toggle-occlusion');
+      var cv = document.getElementById('spec-canvas-' + u);
+      if (cv) {
+        var on = cv.classList.toggle('occlusion-on');
+        occBtn.classList.toggle('active', on);
+        occBtn.innerHTML = on ? '&#128065; Tampilkan Label' : '&#128065; Uji Label';
+      }
+      return;
+    }
+    var jBab = ev.target.closest('[data-jump-bab]');
+    if (jBab) {
+      var targetBab = parseInt(jBab.getAttribute('data-jump-bab'), 10);
+      if (activeBabFilter !== 0 && activeBabFilter !== targetBab) {
+        activeBabFilter = targetBab;
+        var pBtns = document.querySelectorAll('#peta-bab [data-filter-bab]');
+        for (var p = 0; p < pBtns.length; p++) {
+          pBtns[p].classList.toggle('active', parseInt(pBtns[p].getAttribute('data-filter-bab'), 10) === targetBab);
+        }
+        applyFilters();
+      }
+      var sec = document.getElementById('bab-' + targetBab);
+      if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+
+  /* Shortcut Ctrl+K atau / untuk fokus pencarian */
+  document.addEventListener('keydown', function (e) {
+    var tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+    var inField = (tag === 'input' || tag === 'textarea' || tag === 'select');
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      var q = document.getElementById('q-all');
+      if (q) { q.scrollIntoView({ behavior: 'smooth', block: 'center' }); q.focus(); }
+    } else if (!inField && e.key === '/') {
+      e.preventDefault();
+      var q2 = document.getElementById('q-all');
+      if (q2) { q2.scrollIntoView({ behavior: 'smooth', block: 'center' }); q2.focus(); }
+    }
+  });
+
+  /* ---------- Mode Flashcard Kilat ---------- */
+  var fcBackdrop = document.getElementById('fc-backdrop');
+  var fcCard = document.getElementById('fc-card');
+  var fcFilter = 'all';
+  var fcDeck = BIO_DATA.slice();
+  var fcIdx = 0;
+
+  function buildFcDeck() {
+    fcDeck = BIO_DATA.filter(function (d) {
+      if (fcFilter === 'all') return true;
+      if (fcFilter === 'unmastered') return !masteredMap[d.uid];
+      return String(d.bab) === String(fcFilter);
+    });
+    if (!fcDeck.length) fcDeck = BIO_DATA.slice();
+    fcIdx = 0;
+  }
+
+  function renderFcCard() {
+    if (!fcCard || !fcDeck.length) return;
+    var item = fcDeck[fcIdx];
+    fcCard.classList.remove('flipped');
+    document.getElementById('fc-meta').textContent = 'BAB ' + item.bab + ' · INDIKATOR ' + item.numLabel + (masteredMap[item.uid] ? ' · SUDAH PAHAM ✓' : '');
+    document.getElementById('fc-counter').textContent = (fcIdx + 1) + ' / ' + fcDeck.length;
+    document.getElementById('fc-title').textContent = item.title;
+    var bridge = (item.bridges && item.bridges[0]) ? ('Analogi: ' + item.bridges[0].pop + ' = ' + item.bridges[0].sci) : item.fokus;
+    document.getElementById('fc-analogy').textContent = bridge;
+    document.getElementById('fc-tap-hint').style.display = 'block';
+    var fList = document.getElementById('fc-feynman');
+    fList.innerHTML = (item.feynman || []).slice(0, 3).map(function (pt) { return '<li>' + pt + '</li>'; }).join('');
+    document.getElementById('fc-trap').innerHTML = '<strong>Jebakan Ujian</strong>' + ((item.traps && item.traps[0]) ? item.traps[0] : item.fokus);
+  }
+
+  function setFcOpen(open) {
+    if (!fcBackdrop) return;
+    fcBackdrop.classList.toggle('open', open);
+    if (open) { buildFcDeck(); renderFcCard(); }
+  }
+
+  var openFcBtn = document.getElementById('open-flashcard-btn');
+  var closeFcBtn = document.getElementById('close-fc-btn');
+  if (openFcBtn) openFcBtn.addEventListener('click', function () { setFcOpen(true); });
+  if (closeFcBtn) closeFcBtn.addEventListener('click', function () { setFcOpen(false); });
+  if (fcBackdrop) fcBackdrop.addEventListener('click', function (e) { if (e.target === fcBackdrop) setFcOpen(false); });
+
+  if (fcCard) {
+    fcCard.addEventListener('click', function () {
+      var flipped = fcCard.classList.toggle('flipped');
+      document.getElementById('fc-tap-hint').style.display = flipped ? 'none' : 'block';
+    });
+  }
+  var fcFiltersEl = document.getElementById('fc-filters');
+  if (fcFiltersEl) {
+    fcFiltersEl.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-fc-filter]');
+      if (!b) return;
+      fcFilter = b.getAttribute('data-fc-filter');
+      fcFiltersEl.querySelectorAll('[data-fc-filter]').forEach(function (x) { x.classList.toggle('active', x === b); });
+      buildFcDeck();
+      renderFcCard();
+    });
+  }
+  var fcShuffle = document.getElementById('fc-shuffle-btn');
+  if (fcShuffle) fcShuffle.addEventListener('click', function () {
+    for (var i = fcDeck.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = fcDeck[i]; fcDeck[i] = fcDeck[j]; fcDeck[j] = tmp;
+    }
+    fcIdx = 0;
+    renderFcCard();
+  });
+  var fcPrev = document.getElementById('fc-prev-btn');
+  var fcNext = document.getElementById('fc-next-btn');
+  if (fcPrev) fcPrev.addEventListener('click', function () { fcIdx = (fcIdx - 1 + fcDeck.length) % fcDeck.length; renderFcCard(); });
+  if (fcNext) fcNext.addEventListener('click', function () { fcIdx = (fcIdx + 1) % fcDeck.length; renderFcCard(); });
+
+  var fcKnow = document.getElementById('fc-know-btn');
+  var fcAgain = document.getElementById('fc-again-btn');
+  if (fcKnow) fcKnow.addEventListener('click', function () {
+    var item = fcDeck[fcIdx];
+    if (item && !masteredMap[item.uid]) {
+      var btn = document.querySelector('[data-toggle-paham="' + item.uid + '"]');
+      if (btn) btn.click();
+    }
+    fcIdx = (fcIdx + 1) % fcDeck.length;
+    renderFcCard();
+  });
+  if (fcAgain) fcAgain.addEventListener('click', function () {
+    fcIdx = (fcIdx + 1) % fcDeck.length;
+    renderFcCard();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (!fcBackdrop || !fcBackdrop.classList.contains('open')) return;
+    if (e.key === 'Escape') { setFcOpen(false); return; }
+    if (e.key === ' ') { e.preventDefault(); fcCard.click(); }
+    if (e.key === 'ArrowRight') { fcIdx = (fcIdx + 1) % fcDeck.length; renderFcCard(); }
+    if (e.key === 'ArrowLeft') { fcIdx = (fcIdx - 1 + fcDeck.length) % fcDeck.length; renderFcCard(); }
+  });
+
+  /* ---------- Lab Simulasi Darah & Tensi ---------- */
+  var labBackdrop = document.getElementById('lab-backdrop');
+  var openLabBtn = document.getElementById('open-lab-btn');
+  var closeLabBtn = document.getElementById('close-lab-btn');
+  function setLabOpen(open) {
+    if (!labBackdrop) return;
+    labBackdrop.classList.toggle('open', open);
+    if (open) { renderBloodSim(); renderVitalSim(); }
+  }
+  if (openLabBtn) openLabBtn.addEventListener('click', function () { setLabOpen(true); });
+  if (closeLabBtn) closeLabBtn.addEventListener('click', function () { setLabOpen(false); });
+  if (labBackdrop) labBackdrop.addEventListener('click', function (e) { if (e.target === labBackdrop) setLabOpen(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && labBackdrop && labBackdrop.classList.contains('open')) setLabOpen(false); });
+
+  document.querySelectorAll('[data-lab-tab]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var tab = btn.getAttribute('data-lab-tab');
+      document.querySelectorAll('[data-lab-tab]').forEach(function (b) { b.classList.toggle('active', b === btn); });
+      document.getElementById('lab-pane-blood').style.display = tab === 'blood' ? 'grid' : 'none';
+      document.getElementById('lab-pane-vitals').style.display = tab === 'vitals' ? 'grid' : 'none';
+    });
+  });
+
+  function parseBlood(code) {
+    var rh = code.indexOf('+') !== -1;
+    var abo = code.replace(/[+-]/g, '');
+    return {
+      code: code, abo: abo, rh: rh,
+      agA: abo === 'A' || abo === 'AB',
+      agB: abo === 'B' || abo === 'AB',
+      abA: abo === 'B' || abo === 'O',
+      abB: abo === 'A' || abo === 'O'
+    };
+  }
+
+  function renderBloodSim() {
+    var dEl = document.getElementById('sim-donor');
+    var rEl = document.getElementById('sim-recip');
+    if (!dEl || !rEl) return;
+    var d = parseBlood(dEl.value);
+    var r = parseBlood(rEl.value);
+
+    function dropSvg(clump) {
+      return clump
+        ? '<svg width="36" height="36" viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.5"/><circle cx="13" cy="14" r="3" fill="#B91C1C"/><circle cx="22" cy="15" r="3.5" fill="#991B1B"/><circle cx="16" cy="23" r="3" fill="#B91C1C"/><circle cx="23" cy="22" r="2.5" fill="#7F1D1D"/></svg>'
+        : '<svg width="36" height="36" viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="#FECACA" stroke="#EF4444" stroke-width="1.5"/></svg>';
+    }
+
+    document.getElementById('sim-serum-drops').innerHTML =
+      '<div class="serum-drop">' + dropSvg(d.agA) + '<div>Anti-A</div><span style="color:' + (d.agA ? 'var(--danger)' : 'var(--tip)') + ';">' + (d.agA ? 'Menggumpal' : 'Larut') + '</span></div>' +
+      '<div class="serum-drop">' + dropSvg(d.agB) + '<div>Anti-B</div><span style="color:' + (d.agB ? 'var(--danger)' : 'var(--tip)') + ';">' + (d.agB ? 'Menggumpal' : 'Larut') + '</span></div>' +
+      '<div class="serum-drop">' + dropSvg(d.rh) + '<div>Anti-D (Rh)</div><span style="color:' + (d.rh ? 'var(--danger)' : 'var(--tip)') + ';">' + (d.rh ? 'Menggumpal' : 'Larut') + '</span></div>';
+
+    var rAg = [];
+    if (r.agA) rAg.push('A');
+    if (r.agB) rAg.push('B');
+    if (r.rh) rAg.push('Rh');
+    var rAb = [];
+    if (r.abA) rAb.push('Anti-A');
+    if (r.abB) rAb.push('Anti-B');
+    if (!r.rh) rAb.push('Anti-D (bisa terbentuk)');
+    document.getElementById('sim-blood-info').innerHTML =
+      '<div><b>Antigen Eritrosit Resipien:</b> ' + (rAg.length ? rAg.join(', ') : 'Tidak ada (kosong)') + '</div>' +
+      '<div><b>Aglutinin Plasma Resipien:</b> ' + (rAb.length ? rAb.join(', ') : 'Tidak ada') + '</div>';
+
+    var conflict = [];
+    if (d.agA && r.abA) conflict.push('Antigen A donor diserang Anti-A resipien');
+    if (d.agB && r.abB) conflict.push('Antigen B donor diserang Anti-B resipien');
+    if (d.rh && !r.rh) conflict.push('Antigen Rh+ donor memicu Anti-D pada resipien Rh-');
+
+    var vBox = document.getElementById('sim-blood-verdict');
+    if (!conflict.length) {
+      vBox.className = 'lab-verdict ok';
+      vBox.innerHTML = '<b>&#10003; TRANSFUSI AMAN (' + d.code + ' &rarr; ' + r.code + ')</b><br>Tidak ada antigen donor yang bertabrakan dengan antibodi (aglutinin) plasma resipien.';
+    } else {
+      vBox.className = 'lab-verdict bad';
+      vBox.innerHTML = '<b>&#10005; BAHAYA AGLUTINASI! (' + d.code + ' &rarr; ' + r.code + ')</b><br>' + conflict.join('; ') + '.';
+    }
+  }
+
+  function renderVitalSim() {
+    var sys = parseInt(document.getElementById('v-sys').value, 10);
+    var dia = parseInt(document.getElementById('v-dia').value, 10);
+    var ldl = parseInt(document.getElementById('v-ldl').value, 10);
+    var hb = parseFloat(document.getElementById('v-hb').value);
+    var plt = parseInt(document.getElementById('v-plt').value, 10);
+
+    document.getElementById('v-sys-lbl').textContent = sys;
+    document.getElementById('v-dia-lbl').textContent = dia;
+    document.getElementById('v-ldl-lbl').textContent = ldl;
+    document.getElementById('v-hb-lbl').textContent = hb.toFixed(1);
+    document.getElementById('v-plt-lbl').textContent = plt;
+
+    var notes = [];
+    var bad = false;
+    if (sys >= 140 || dia >= 90) { bad = true; notes.push('<b>Hipertensi (' + sys + '/' + dia + ' mmHg):</b> Beban kerja ventrikel kiri meningkat &rarr; risiko hipertrofi &amp; stroke.'); }
+    else if (sys >= 120 || dia >= 80) { notes.push('<b>Pra-Hipertensi (' + sys + '/' + dia + ' mmHg):</b> Perlu kontrol gaya hidup.'); }
+    else if (sys < 90 || dia < 60) { bad = true; notes.push('<b>Hipotensi (' + sys + '/' + dia + ' mmHg):</b> Perfusi jaringan menurun (pusing/lemas).'); }
+    else { notes.push('<b>Tekanan Darah Normal (' + sys + '/' + dia + ' mmHg):</b> Sistol/diastol optimal.'); }
+
+    if (ldl >= 160) { bad = true; notes.push('<b>LDL Tinggi (' + ldl + ' mg/dL):</b> Memicu plak <i>aterosklerosis</i> &amp; penyempitan arteri koroner.'); }
+    if (hb < 12) { bad = true; notes.push('<b>Hb Rendah (' + hb.toFixed(1) + ' g/dL):</b> Indikasi <i>anemia</i> (transpor O&#8322; terganggu).'); }
+    if (plt < 150) { bad = true; notes.push('<b>Trombosit Rendah (' + plt + ' ribu/&mu;L):</b> Trombositopenia (waspada DBD / gangguan pembekuan darah).'); }
+
+    var vBox = document.getElementById('sim-vital-verdict');
+    vBox.className = 'lab-verdict ' + (bad ? 'bad' : 'ok');
+    vBox.innerHTML = notes.join('<br>');
+  }
+
+  var sd = document.getElementById('sim-donor');
+  var sr = document.getElementById('sim-recip');
+  if (sd) sd.addEventListener('change', renderBloodSim);
+  if (sr) sr.addEventListener('change', renderBloodSim);
+  ['v-sys', 'v-dia', 'v-ldl', 'v-hb', 'v-plt'].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) el.addEventListener('input', renderVitalSim);
+  });
+  document.querySelectorAll('[data-vital-preset]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      document.querySelectorAll('[data-vital-preset]').forEach(function (b) { b.classList.toggle('active', b === btn); });
+      var p = btn.getAttribute('data-vital-preset');
+      var vals = p === 'htn' ? [155, 96, 185, 14.0, 240] : (p === 'dbd' ? [95, 62, 90, 9.8, 75] : [115, 75, 95, 14.2, 250]);
+      document.getElementById('v-sys').value = vals[0];
+      document.getElementById('v-dia').value = vals[1];
+      document.getElementById('v-ldl').value = vals[2];
+      document.getElementById('v-hb').value = vals[3];
+      document.getElementById('v-plt').value = vals[4];
+      renderVitalSim();
+    });
+  });
 
 })();
 </script>
