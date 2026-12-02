@@ -3,254 +3,1977 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bahasa Inggris — Portal Belajar ASAS</title>
-
-<!-- =====================================================================
-     KISI-KISI — EDIT DI SINI SAJA
-     Setiap bab = satu objek { bab, poin, catatan }.
-     ===================================================================== -->
+<title>Bahasa Inggris XI — Modul HOTS ASAS Ganjil (Fase F)</title>
 <script>
-const KISI = [
-  {
-    bab: "Contoh: Judul Bab 1",
-    poin: [
-      "Contoh indikator: menjelaskan konsep ...",
-      "Contoh indikator: menghitung / menganalisis ..."
-    ],
-    catatan: "Opsional. Tulis rumus atau poin penting di sini."
-  },
-  {
-    bab: "Contoh: Judul Bab 2",
-    poin: [
-      "Indikator pertama",
-      "Indikator kedua",
-      "Indikator ketiga"
-    ]
-  }
-];
-</script>
-<!-- ===================================================================== -->
-
-<script>
-  const MAPEL = { id: "big", code: "B.ING", num: "09", name: "Bahasa Inggris", al: "#3B4859", ad: "#9DAABD" };
-  (function () {
-    try {
-      var t = localStorage.getItem('asas.theme');
-      if (!t) t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-      document.documentElement.setAttribute('data-theme', t);
-    } catch (e) {}
-  })();
+(function(){try{var t=localStorage.getItem('asas.theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --sans: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
-    --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
-    --pad: clamp(14px, 4vw, 32px);
-  }
-  html[data-theme="light"] {
-    --bg: #F3F5FA; --paper: #FFFFFF; --surface: #F6F7FB; --fg: #171B2E; --muted: #5B6278; --line: #DFE3EE;
-    --a: var(--al); --tip: #13865A; color-scheme: light;
-  }
-  html[data-theme="dark"] {
-    --bg: #0E111B; --paper: #171B28; --surface: #1D2232; --fg: #E8EBF4; --muted: #A0A7BA; --line: #2A3042;
-    --a: var(--ad); --tip: #5FD69C; color-scheme: dark;
-  }
-  * { box-sizing: border-box; }
-  html, body { margin: 0; padding: 0; }
-  body { background: var(--bg); color: var(--fg); font-family: var(--sans); font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; transition: background-color .25s ease, color .25s ease; }
-  a { color: inherit; text-decoration: none; }
-  button, input { font: inherit; color: inherit; }
-  :focus-visible { outline: 2px solid var(--a); outline-offset: 2px; }
-  .label { font-family: var(--mono); font-size: 11.5px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
-  .wrap { max-width: 860px; margin: 0 auto; padding: 0 var(--pad); }
+:root {
+  --sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  --bg: #FAF9F6;
+  --card: #FFFFFF;
+  --sub: #F4F3EF;
+  --fg: #18181B;
+  --muted: #52525B;
+  --line: #E4E4E7;
+  --acc: #1D4ED8;
+  --acc-soft: #EFF6FF;
+  --ok: #15803D;
+  --ok-soft: #F0FDF4;
+  --bad: #B91C1C;
+  --bad-soft: #FEF2F2;
+  --m-str: #FEF3C7;
+  --m-grm: #DBEAFE;
+  --m-ref: #DCFCE7;
+  color-scheme: light;
+}
+html[data-theme="dark"] {
+  --bg: #141416;
+  --card: #1C1C20;
+  --sub: #232329;
+  --fg: #F4F4F5;
+  --muted: #A1A1AA;
+  --line: #27272A;
+  --acc: #60A5FA;
+  --acc-soft: #1E293B;
+  --ok: #4ADE80;
+  --ok-soft: #14291E;
+  --bad: #F87171;
+  --bad-soft: #2C1618;
+  --m-str: #423315;
+  --m-grm: #172B4D;
+  --m-ref: #133323;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--sans); font-size: 15.5px; line-height: 1.68; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; cursor: pointer; }
+.wrap { max-width: 960px; margin: 0 auto; padding: 0 clamp(14px, 3.5vw, 28px) 56px; }
 
-  .topnav { position: sticky; top: 0; z-index: 40; background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: blur(10px); border-bottom: 1.5px solid var(--line); }
-  .topnav::after { content: ""; position: absolute; left: 0; bottom: -1.5px; height: 3px; width: var(--p, 0%); background: var(--a); transition: width .35s ease; }
-  .nav-in { max-width: 860px; margin: 0 auto; padding: 10px var(--pad); display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-  .pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; background: var(--paper); border: 1.5px solid var(--line); font-size: 13px; font-weight: 700; }
-  .pill:hover { border-color: var(--a); }
-  .toggle { display: inline-flex; align-items: center; gap: 8px; background: var(--paper); border: 1.5px solid var(--line); padding: 5px 10px 5px 6px; border-radius: 999px; cursor: pointer; font-size: 12.5px; font-weight: 700; }
-  .switch { position: relative; width: 30px; height: 18px; border-radius: 999px; background: var(--line); flex: none; }
-  .switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 12px; height: 12px; border-radius: 50%; background: #fff; transition: transform .25s ease; }
-  html[data-theme="dark"] .toggle .switch { background: var(--a); }
-  html[data-theme="dark"] .toggle .switch::after { transform: translateX(12px); }
+/* Header & Tabs */
+.topbar { position: sticky; top: 0; z-index: 20; background: var(--card); border-bottom: 1px solid var(--line); }
+.topbar-in { max-width: 960px; margin: 0 auto; padding: 10px clamp(14px, 3.5vw, 28px); display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.btn { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--card); font-size: 13px; font-weight: 600; }
+.btn:hover { border-color: var(--acc); color: var(--acc); }
+.meta-right { display: flex; align-items: center; gap: 8px; }
+.prog-badge { font-family: var(--mono); font-size: 12px; padding: 5px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--sub); color: var(--muted); }
 
-  .hero { position: relative; overflow: hidden; margin-top: 22px; border-radius: 22px; background: var(--paper); border: 1.5px solid var(--line); padding: clamp(22px, 4vw, 34px); }
-  .hero::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 5px; background: var(--a); }
-  .code { display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px; border-radius: 999px; background: color-mix(in srgb, var(--a) 13%, var(--paper)); color: var(--a); font-family: var(--mono); font-size: 12px; font-weight: 700; margin-bottom: 10px; }
-  h1 { margin: 0; font-size: clamp(30px, 5vw, 48px); line-height: 1.06; letter-spacing: -.03em; font-weight: 800; }
-  .hero-stats { margin-top: 16px; display: flex; gap: 18px; flex-wrap: wrap; padding-top: 14px; border-top: 1.5px solid var(--line); font-size: 13.5px; color: var(--muted); font-weight: 600; }
-  .hero-stats b { color: var(--fg); }
+.hero { margin: 22px 0 16px; padding: 22px 24px; background: var(--card); border: 1px solid var(--line); border-radius: 8px; }
+.kicker { font-family: var(--mono); font-size: 11.5px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--acc); }
+.hero h1 { margin: 6px 0 6px; font-size: clamp(22px, 3.6vw, 30px); line-height: 1.2; letter-spacing: -.02em; }
+.hero p { margin: 0; color: var(--muted); font-size: 14.5px; }
 
-  .tools { display: flex; gap: 12px; align-items: center; justify-content: space-between; margin: 20px 0 16px; flex-wrap: wrap; }
-  .search { flex: 1 1 240px; display: flex; align-items: center; gap: 8px; border: 1.5px solid var(--line); border-radius: 14px; background: var(--paper); padding: 0 12px; }
-  .search svg { width: 15px; height: 15px; stroke: var(--muted); fill: none; stroke-width: 1.5; flex: none; }
-  .search input { border: 0; background: transparent; padding: 10px 0; outline: none; width: 100%; }
-  .search input::placeholder { color: var(--muted); }
-  .link-btn { border: 0; background: transparent; padding: 0; cursor: pointer; font-size: 13px; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
-  .link-btn:hover { color: var(--fg); }
+.tabs { display: flex; gap: 6px; overflow-x: auto; padding: 4px 0 16px; border-bottom: 1px solid var(--line); margin-bottom: 20px; }
+.tab-btn { padding: 8px 14px; border: 1px solid var(--line); border-radius: 6px; background: var(--card); font-size: 13.5px; font-weight: 700; white-space: nowrap; color: var(--muted); }
+.tab-btn:hover { color: var(--fg); border-color: var(--acc); }
+.tab-btn.active { background: var(--acc); border-color: var(--acc); color: #FFFFFF; }
+html[data-theme="dark"] .tab-btn.active { color: #0B1120; }
+.tab-btn.done::after { content: " [OK]"; font-family: var(--mono); font-size: 11px; opacity: .85; }
 
-  .bab { border-radius: 20px; background: var(--paper); border: 1.5px solid var(--line); border-top: 5px solid var(--a); padding: 20px; margin-bottom: 16px; }
-  .bab-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 12px; }
-  .bab h2 { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -.015em; }
-  .bab-prog { font-family: var(--mono); font-size: 12.5px; font-weight: 700; color: var(--a); white-space: nowrap; }
-  ul.poin { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-  ul.poin li { display: grid; grid-template-columns: 22px 1fr; gap: 12px; padding: 10px 12px; border-radius: 12px; background: var(--surface); }
-  .chk { appearance: none; -webkit-appearance: none; margin: 2px 0 0; width: 20px; height: 20px; border-radius: 6px; border: 1.5px solid var(--muted); background: var(--paper); cursor: pointer; display: grid; place-items: center; }
-  .chk::after { content: ""; width: 9px; height: 5px; border-left: 2px solid #fff; border-bottom: 2px solid #fff; transform: rotate(-45deg) translate(1px, -1px); opacity: 0; }
-  .chk:checked { background: var(--tip); border-color: var(--tip); }
-  .chk:checked::after { opacity: 1; }
-  ul.poin label { cursor: pointer; overflow-wrap: anywhere; }
-  li.done label { color: var(--muted); text-decoration: line-through; }
-  .catatan { margin-top: 12px; padding: 12px 14px; border-radius: 12px; border-left: 4px solid var(--a); background: color-mix(in srgb, var(--a) 8%, var(--paper)); font-size: 14px; white-space: pre-line; }
-  .catatan .label { display: block; margin-bottom: 4px; color: var(--a); font-weight: 700; }
-  .empty { padding: 28px; text-align: center; color: var(--muted); border: 1.5px dashed var(--line); border-radius: 18px; background: var(--paper); }
+/* Unit Sections */
+.unit-sec { display: none; }
+.unit-sec.active { display: block; }
+.unit-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; flex-wrap: wrap; padding: 18px 22px; background: var(--card); border: 1px solid var(--line); border-radius: 8px; margin-bottom: 16px; }
+.unit-head h2 { margin: 4px 0 4px; font-size: clamp(19px, 2.8vw, 24px); letter-spacing: -.015em; }
+.unit-focus { margin: 0; font-size: 13.8px; color: var(--muted); }
+.done-check { display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--sub); font-size: 13px; font-weight: 700; cursor: pointer; user-select: none; white-space: nowrap; }
+.done-check input { width: 16px; height: 16px; accent-color: var(--ok); margin: 0; cursor: pointer; }
 
-  footer { border-top: 1.5px solid var(--line); margin-top: 32px; padding: 18px 0 32px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
+.blk { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 20px 22px; margin-bottom: 16px; }
+.blk-num { font-family: var(--mono); font-size: 11.5px; font-weight: 600; color: var(--acc); text-transform: uppercase; letter-spacing: .04em; display: block; margin-bottom: 4px; }
+.blk h3 { margin: 0 0 12px; font-size: 17.5px; letter-spacing: -.01em; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+.blk h4 { margin: 16px 0 8px; font-size: 15px; color: var(--fg); }
+.blk p { margin: 0 0 10px; }
+.blk p:last-child { margin-bottom: 0; }
+.blk ul, .blk ol { margin: 6px 0 12px; padding-left: 20px; }
+.blk li { margin-bottom: 6px; }
+.blk li:last-child { margin-bottom: 0; }
+.rule-note { margin-top: 12px; padding: 12px 14px; border: 1px solid var(--line); border-left: 3px solid var(--acc); border-radius: 6px; background: var(--sub); font-size: 14.5px; }
+
+/* Tables */
+.tbl-wrap { width: 100%; overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; margin: 10px 0 4px; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.55; min-width: 560px; }
+th { text-align: left; padding: 10px 12px; background: var(--sub); border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: .03em; color: var(--fg); }
+td { padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+tr:last-child td { border-bottom: 0; }
+.tag-bad { font-family: var(--mono); font-size: 11px; font-weight: 700; color: var(--bad); background: var(--bad-soft); padding: 1px 6px; border-radius: 4px; }
+.tag-ok { font-family: var(--mono); font-size: 11px; font-weight: 700; color: var(--ok); background: var(--ok-soft); padding: 1px 6px; border-radius: 4px; }
+
+/* X-Ray Reading Passage (Serif + Static Marks) */
+.xray-legend { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 9px 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--sub); font-size: 12.5px; margin-bottom: 12px; }
+.xray-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.swatch { display: inline-block; width: 12px; height: 12px; border-radius: 3px; border: 1px solid var(--line); }
+mark { color: inherit; padding: 1px 4px; border-radius: 3px; }
+mark.m-str { background: var(--m-str); }
+mark.m-grm { background: var(--m-grm); }
+mark.m-ref { background: var(--m-ref); }
+
+.passage { border: 1px solid var(--line); border-left: 3px solid var(--acc); border-radius: 6px; padding: 18px 20px; background: var(--bg); font-family: var(--serif); font-size: 17px; line-height: 1.82; margin-bottom: 14px; }
+.passage h4 { font-family: var(--serif); font-size: 19px; margin: 0 0 12px; color: var(--fg); }
+.passage p { margin: 0 0 13px; }
+.passage p:last-child { margin-bottom: 0; }
+.p-tag { font-family: var(--mono); font-size: 11.5px; font-weight: 700; color: var(--acc); margin-right: 6px; }
+
+/* Questions + Native <details> */
+.q-item { border: 1px solid var(--line); border-radius: 6px; padding: 16px 18px; margin-bottom: 12px; background: var(--bg); }
+.q-item:last-child { margin-bottom: 0; }
+.q-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.q-badge { font-family: var(--mono); font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 4px; border: 1px solid var(--line); background: var(--card); color: var(--muted); }
+.q-badge.mcma { color: var(--acc); border-color: var(--acc); background: var(--acc-soft); }
+.q-stem { font-weight: 700; margin-bottom: 10px; line-height: 1.6; }
+.q-opts { list-style: none; padding: 0; margin: 0 0 12px; display: grid; gap: 6px; font-size: 14.5px; }
+.q-opts li { padding: 7px 10px; border: 1px solid var(--line); border-radius: 5px; background: var(--card); }
+details.q-key { border: 1px solid var(--line); border-radius: 5px; background: var(--card); }
+details.q-key summary { padding: 8px 12px; font-size: 13px; font-weight: 700; color: var(--acc); cursor: pointer; user-select: none; }
+details.q-key[open] summary { border-bottom: 1px solid var(--line); }
+.q-key-body { padding: 12px 14px; font-size: 14px; line-height: 1.62; }
+.q-key-body p { margin: 0 0 6px; }
+.q-key-body ul { margin: 6px 0 0; padding-left: 18px; }
+.q-key-body li { margin-bottom: 4px; }
+
+footer { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 13px; color: var(--muted); }
 </style>
 </head>
 <body>
-<nav class="topnav" id="top">
-  <div class="nav-in">
-    <a class="pill" href="index.html">&larr; Indeks</a>
-    <button class="toggle" id="theme-toggle" type="button" aria-label="Ganti mode terang/gelap">
-      <span class="switch" aria-hidden="true"></span><span id="theme-text">Terang</span>
-    </button>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="btn" href="index.html">&larr; Kembali ke Portal</a>
+    <div class="meta-right">
+      <span class="prog-badge" id="prog-text">0/6 Paham</span>
+      <button class="btn" type="button" id="theme-btn">Mode Gelap</button>
+    </div>
   </div>
-</nav>
+</header>
 
 <div class="wrap">
-  <header class="hero">
-    <div class="code"><span id="m-code"></span></div>
-    <h1 id="m-name"></h1>
-    <div class="hero-stats">
-      <span>Bab: <b id="m-bab">0</b></span>
-      <span>Dikuasai: <b id="m-done">0/0</b> (<b id="m-pct">0%</b>)</span>
-    </div>
-  </header>
+  <div class="hero">
+    <span class="kicker">MODUL BELAJAR HOTS &middot; KURIKULUM MERDEKA FASE F (LEVEL B2–C1 / AKM &amp; UTBK-SNBT)</span>
+    <h1>Bahasa Inggris Kelas XI: Unit 1–5 &amp; Penutup HOTS</h1>
+    <p>Mencakup: Digital Literacies, Descriptive Text, Narrative (Fantasy), Analytical Exposition, Hortatory Exposition, Duel Maut &amp; Kamus 30 Tone.</p>
+  </div>
 
-  <main>
-    <div class="tools">
-      <label class="search">
-        <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg>
-        <input id="q" type="search" placeholder="Cari bab atau indikator" aria-label="Cari">
-      </label>
-      <button class="link-btn" id="reset" type="button">Reset centang mapel ini</button>
+  <nav class="tabs" id="unit-tabs" aria-label="Navigasi Unit Bahasa Inggris">
+    <button type="button" class="tab-btn active" data-tab="u1">Unit 1</button>
+    <button type="button" class="tab-btn" data-tab="u2">Unit 2</button>
+    <button type="button" class="tab-btn" data-tab="u3">Unit 3</button>
+    <button type="button" class="tab-btn" data-tab="u4">Unit 4</button>
+    <button type="button" class="tab-btn" data-tab="u5">Unit 5</button>
+    <button type="button" class="tab-btn" data-tab="u6">Duel &amp; Kamus Tone</button>
+  </nav>
+
+  <!-- ==================== UNIT 1 ==================== -->
+  <section class="unit-sec active" id="u1">
+    <div class="unit-head">
+      <div>
+        <span class="kicker">UNIT 1 &middot; MULTIMODAL &amp; ANALYTICAL DIGITAL TEXT</span>
+        <h2>UNIT 1: Digital Literacies and My Identities</h2>
+        <p class="unit-focus">Fokus: Multimodal Text, Digital Identity &amp; Footprint, Subject vs Object Questions, Transition Words, Fact vs Opinion vs Hoax</p>
+      </div>
+      <label class="done-check"><input type="checkbox" data-done="u1"> Sudah Paham</label>
     </div>
-    <div id="list"></div>
-  </main>
+
+    <div class="blk">
+      <span class="blk-num">01</span>
+      <h3>BEDAH KONSEP &amp; ANATOMI STRUKTUR (ANTI-TERTUKAR)</h3>
+      <p>Unit 1 bukan cuma soal "main medsos dengan bijak". Di soal standar tinggi, teks Unit 1 hadir dalam bentuk <strong>Multimodal Text</strong> (gabungan teks tulis, visual/infografis, <em>caption</em>, tagar, hingga kolom komentar) atau artikel analitis pendek tentang <strong>Digital Identity</strong> (identitas yang dibangun secara sadar maupun tidak sadar di ruang siber) dan <strong>Digital Footprint</strong> (jejak data permanen, baik <em>active footprint</em> seperti unggahan/komentar maupun <em>passive footprint</em> seperti pelacakan IP dan <em>cookies</em>).</p>
+
+      <h4>Variasi Tujuan Komunikatif (Social Function) di Soal Sulit</h4>
+      <p>Lupakan jawaban klise seperti <em>"to inform about social media"</em>. Pembuat soal HOTS memakai kata kerja akademis yang spesifik sesuai nuansa teksnya:</p>
+      <ul>
+        <li><strong>To caution readers against...</strong> (memperingatkan pembaca terhadap bahaya—misal: <em>oversharing, phishing, doxxing</em>, atau <em>echo chambers</em>).</li>
+        <li><strong>To highlight the discrepancy between...</strong> (menyoroti ketimpangan antara identitas asli dan persona digital yang terkurasi).</li>
+        <li><strong>To equip readers with practical strategies to...</strong> (membekali pembaca dengan strategi praktis—sering muncul pada infografis keamanan siber atau panduan <em>netiquette</em>).</li>
+        <li><strong>To critically examine how...</strong> (mengkaji secara kritis bagaimana algoritma membentuk persepsi dan bias informasi).</li>
+        <li><strong>To foster digital resilience / ethical engagement...</strong> (mendorong ketahanan digital atau etika berinteraksi di dunia maya).</li>
+      </ul>
+
+      <h4>Anatomi Teks Multimodal &amp; Kalimat Pemicu (Clue)</h4>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Komponen / Paragraf</th>
+              <th>Fungsi Spesifik dalam Soal HOTS</th>
+              <th>Kalimat Pemicu (Clue) &amp; Pembeda</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Visual / Headline / Hook</strong></td>
+              <td>Menangkap perhatian sekaligus membingkai (<em>framing</em>) sudut pandang awal. Di infografis, angka statistik besar adalah <em>focal point</em>.</td>
+              <td>Pertanyaan retoris (<em>"Do you really own your online persona?"</em>) atau data mengejutkan (<em>"78% of recruiters screen..."</em>).</td>
+            </tr>
+            <tr>
+              <td><strong>Body / Caption / Elaboration</strong></td>
+              <td>Menjelaskan mekanisme (misal: cara kerja jejak digital), membandingkan fakta vs ilusi, atau memaparkan langkah <em>netiquette</em> secara berurutan.</td>
+              <td>Muncul <em>transition/sequence words</em> (<em>First, Consequently, However</em>) dan istilah teknis (<em>algorithmic curation, data permanence</em>).</td>
+            </tr>
+            <tr>
+              <td><strong>Comments / Thread Interaction</strong></td>
+              <td>Menunjukkan keragaman perspektif (setuju, skeptis, sarkastik, atau misinformasi). Soal sering menanyakan <strong>siapa yang paling logis</strong> atau <strong>siapa yang menunjukkan bias</strong>.</td>
+              <td>Komentar berisi <em>hedging</em> (<em>"To some extent..."</em>) biasanya lebih objektif dibanding komentar absolut (<em>"Everyone knows it's a scam!"</em>).</td>
+            </tr>
+            <tr>
+              <td><strong>Call to Action (CTA) / Takeaway</strong></td>
+              <td>Menutup dengan refleksi etis atau langkah konkret. Beda dari Hortatory: CTA di teks literasi digital sering bersifat refleksi pribadi, bukan tuntutan kebijakan publik.</td>
+              <td><em>"Pause before you post," "Audit your privacy settings,"</em> atau tagar tematik (<em>#ThinkBeforeYouClick</em>).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="blk">
+      <span class="blk-num">02</span>
+      <h3>BEDAH GRAMMAR &amp; LANGUAGE FEATURES (FOKUS JEBAKAN UJIAN)</h3>
+
+      <h4>A. Subject Questions vs. Object Questions</h4>
+      <p>Ini materi grammar wajib Unit 1 yang paling sering jadi jebakan di soal <em>Grammar-in-Context</em> dan penyusunan kalimat tanya wawancara/diskusi digital.</p>
+      <ul>
+        <li><strong>Subject Question:</strong> Menanyakan <strong>pelaku (subjek)</strong> dari suatu tindakan. Karena <em>Who / What / Which</em> sudah bertindak sebagai subjek, <strong>JANGAN pakai auxiliary do/does/did</strong>. Langsung diikuti kata kerja (Verb) dengan bentuk subjek tunggal (V1+s/es untuk present, V2 untuk past).<br>
+          Rumus: <code>Who / What + Verb (singular/past) + Object?</code><br>
+          Contoh: <em>"Who leaked the confidential user data on the forum?"</em> (Siapa yang membocorkan data?)</li>
+        <li><strong>Object Question:</strong> Menanyakan <strong>objek/penerima</strong> tindakan. Subjeknya sudah ada di kalimat, sehingga <strong>WAJIB pakai auxiliary (do/does/did/have/can)</strong> sebelum subjek.<br>
+          Rumus: <code>Who(m) / What + Auxiliary (do/does/did) + Subject + V1?</code><br>
+          Contoh: <em>"Who did the hacker target in the phishing campaign?"</em> (Siapa yang ditarget oleh peretas?)</li>
+      </ul>
+
+      <h4>B. Transition &amp; Sequence Words (Penanda Alur &amp; Logika)</h4>
+      <p>Di teks literasi digital (terutama panduan keamanan siber dan analisis hoaks), konektor menentukan hubungan logis antar-klausa:</p>
+      <ul>
+        <li><strong>Urutan Langkah (Sequence):</strong> <em>Initially, Subsequently, Prior to (+ V-ing/Noun), Simultaneously, Ultimately.</em></li>
+        <li><strong>Kontras / Pengungkapan Bias:</strong> <em>Conversely, Nonetheless, Whereas, On the contrary.</em></li>
+        <li><strong>Penambahan Bukti:</strong> <em>Furthermore, Moreover, In addition to (+ Noun/V-ing).</em></li>
+        <li><strong>Sebab-Akibat:</strong> <em>Consequently, Hence, Thus, As a direct result of.</em></li>
+      </ul>
+
+      <h4>C. Penanda Bahasa: Fakta vs. Opini vs. Bias/Hoaks</h4>
+      <ul>
+        <li><strong>Fact (Fakta):</strong> Dapat diverifikasi secara empiris, menggunakan angka terukur, nama lembaga, tanggal, dan kata kerja netral (<em>reported, documented, consists of</em>).</li>
+        <li><strong>Opinion (Opini):</strong> Menggunakan kata sifat evaluatif (<em>irresponsible, superior, alarming</em>), modalitas saran/prediksi (<em>should, ought to, might</em>), dan kata kerja mental (<em>believe, argue, deem</em>).</li>
+        <li><strong>Bias / Hoax Trigger:</strong> Menggunakan <em>loaded language</em> (bahasa emosional ekstrem: <em>catastrophic, brainwashed, evil</em>), generalisasi mutlak (<em>always, never, all users</em>), sumber anonim (<em>"experts say"</em> tanpa nama), dan <em>clickbait urgency</em> (<em>"Share before it's deleted!"</em>).</li>
+      </ul>
+
+      <h4>Jebakan Grammar Maut (Unit 1)</h4>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Pasangan Jebakan</th>
+              <th>Bentuk SALAH (Sering Dipilih Siswa)</th>
+              <th>Bentuk BENAR &amp; Logika Anti-Salah</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Subject vs Object Question</strong></td>
+              <td><span class="tag-bad">SALAH</span> <em>Who did spread the disinformation?</em><br><span class="tag-bad">SALAH</span> <em>What you posted yesterday?</em></td>
+              <td><span class="tag-ok">BENAR</span> <em>Who spread the disinformation?</em> (Menanya subjek &rarr; tanpa <em>did</em>).<br><span class="tag-ok">BENAR</span> <em>What did you post yesterday?</em> (Menanya objek &rarr; wajib <em>did</em>).</td>
+            </tr>
+            <tr>
+              <td><strong>Embedded Question (Pertanyaan Tidak Langsung)</strong></td>
+              <td><span class="tag-bad">SALAH</span> <em>Do you know who is the admin?</em><br><span class="tag-bad">SALAH</span> <em>I wonder what did she comment.</em></td>
+              <td><span class="tag-ok">BENAR</span> <em>Do you know who the admin is?</em><br><span class="tag-ok">BENAR</span> <em>I wonder what she commented.</em> (Setelah frasa pengantar, urutan kembali normal: S + V).</td>
+            </tr>
+            <tr>
+              <td><strong>Prior to / Despite vs Before / Although</strong></td>
+              <td><span class="tag-bad">SALAH</span> <em>Prior to you share a link, verify it.</em></td>
+              <td><span class="tag-ok">BENAR</span> <em>Prior to sharing a link, verify it.</em> (<em>Prior to</em> adalah preposisi &rarr; wajib diikuti Noun atau V-ing, bukan klausa S+V).</td>
+            </tr>
+            <tr>
+              <td><strong>Fakta vs Opini Berkedok Fakta</strong></td>
+              <td><span class="tag-bad">SALAH</span> Menganggap <em>"The app's terrible privacy policy violates user trust"</em> sebagai fakta.</td>
+              <td><span class="tag-ok">BENAR</span> <strong>Itu Opini.</strong> Kata <em>"terrible"</em> adalah penilaian subjektif, meski topiknya tentang kebijakan privasi.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="blk">
+      <span class="blk-num">03</span>
+      <h3>X-RAY TEKS CONTOH (LEVEL UJIAN SULIT + BEDAH KALIMAT)</h3>
+      <div class="xray-legend">
+        <strong>Legenda Highlight X-Ray:</strong>
+        <span><i class="swatch" style="background:var(--m-str)"></i> Struktur / Pivot Inti</span>
+        <span><i class="swatch" style="background:var(--m-grm)"></i> Grammar &amp; Konektor Kunci</span>
+        <span><i class="swatch" style="background:var(--m-ref)"></i> Reference (Rujukan) &amp; Diksi Tone</span>
+      </div>
+
+      <article class="passage">
+        <h4>The Glass House of Curated Selves: Navigating Digital Permanence</h4>
+        <p><span class="p-tag">[P1]</span>In the contemporary digital ecosystem, young users routinely <mark class="m-ref">construct meticulously curated personas across multimodal platforms</mark>, blending filtered imagery, witty captions, and selective algorithmic engagement. <mark class="m-str">While <mark class="m-ref">this performative self-presentation</mark> often fosters creative expression and community belonging, it simultaneously obscures a sobering reality: every click, comment, and geotagged photograph coalesces into an indelible digital footprint.</mark> Unlike ephemeral face-to-face conversations that fade from memory, online interactions are archived indefinitely by data brokers and platform servers, rendering the notion of a "private" post largely illusory.</p>
+        <p><span class="p-tag">[P2]</span>Compounding this vulnerability is the subtle yet pervasive architecture of algorithmic bias. <mark class="m-ref">Social media feeds</mark> are not neutral town squares; <mark class="m-str">rather, <mark class="m-ref">they</mark> are engineered to maximize user retention by amplifying emotionally charged content.</mark> <mark class="m-grm">Consequently</mark>, sensationalized claims and partisan outrage consistently outperform nuanced, fact-checked reporting. When users impulsively share unverified infographics without scrutinizing the original source, they inadvertently legitimize disinformation. In such an environment, distinguishing between empirical evidence and disguised propaganda demands more than basic technical fluency—it requires rigorous critical literacy.</p>
+        <p><span class="p-tag">[P3]</span>Beyond reputational hazards, careless digital habits expose individuals to <mark class="m-ref">tangible cybersecurity threats</mark>. Oversharing seemingly innocuous details—such as a school emblem, a pet's name, or real-time vacation updates—provides malicious actors with the exact raw material needed for social engineering and phishing attacks. <mark class="m-grm">Furthermore</mark>, <mark class="m-ref">abrasive online conduct</mark>, often shielded by the illusion of anonymity, erodes netiquette and escalates into cyberbullying. <mark class="m-ref">Both the former and the latter</mark> stem from the same psychological fallacy: the belief that a screen insulates users from real-world accountability.</p>
+        <p><span class="p-tag">[P4]</span><mark class="m-str">Cultivating a resilient digital identity, therefore, does not necessitate abandoning online spaces altogether. Instead, it entails adopting a posture of deliberate skepticism and ethical restraint.</mark> <mark class="m-grm">Prior to amplifying</mark> a viral post, users should cross-reference claims across credible outlets, audit their privacy configurations regularly, and treat digital interactions with the same empathy afforded to physical encounters. Ultimately, <mark class="m-grm">who controls the narrative</mark> of your online presence depends entirely on whether you act as a passive consumer of algorithms or a conscious steward of your own digital legacy.</p>
+      </article>
+
+      <h4>Bedah X-Ray Teks</h4>
+      <ul>
+        <li><strong>Struktur Paragraf:</strong> <strong>[P1]</strong> Kontras antara identitas digital terkurasi vs sifat permanen <em>digital footprint</em>. <strong>[P2]</strong> Mekanisme bias algoritma dan penyebaran disinformasi (Fakta vs Propaganda). <strong>[P3]</strong> Ancaman konkret keamanan siber (<em>social engineering/phishing</em>) dan krisis <em>netiquette</em>. <strong>[P4]</strong> Solusi realistis (bukan melarang internet, melainkan literasi kritis &amp; etika digital).</li>
+        <li><strong>Rujukan Kata Ganti (Reference X-Ray):</strong>
+          <ul>
+            <li><em>"this performative self-presentation"</em> (P1) &rarr; merujuk pada <em>constructing meticulously curated personas across multimodal platforms</em>.</li>
+            <li><em>"they"</em> (P2, kalimat 2) &rarr; merujuk pada <em>Social media feeds</em> (bukan <em>neutral town squares</em>).</li>
+            <li><em>"Both the former and the latter"</em> (P3, kalimat terakhir) &rarr; <strong>the former</strong> = <em>cybersecurity threats / oversharing leading to social engineering</em>; <strong>the latter</strong> = <em>abrasive online conduct / cyberbullying</em>. (Jebakan klasik UTBK!).</li>
+          </ul>
+        </li>
+        <li><strong>Sorotan Grammar:</strong> Kalimat terakhir P4 mengandung <em>Subject Question clause</em> (<em>"who controls the narrative..."</em> — tanpa <em>does</em>). P4 juga memakai preposisi urutan <em>"Prior to amplifying..."</em> (wajib V-ing).</li>
+        <li><strong>Pesan Tersirat (Implicit Message):</strong> Masalah utama di dunia digital bukan teknologinya semata, melainkan ilusi anonimitas dan sikap pasif pengguna yang membiarkan algoritma mengendalikan reputasi serta cara berpikir mereka.</li>
+      </ul>
+    </div>
+
+    <div class="blk">
+      <span class="blk-num">04</span>
+      <h3>RADAR SOAL HOTS READING COMPREHENSION (TACTICAL GUIDE)</h3>
+      <ol>
+        <li><strong>Implicit Main Idea &amp; Purpose of Specific Paragraph:</strong> Jangan cuma baca kalimat pertama! Di teks level B2–C1, kalimat pertama sering berupa <em>concession</em> (pengakuan awal) yang langsung dibantah oleh <em>While / However / Rather</em>. Cari kalimat setelah kata kontras—di situlah inti paragrafnya. Untuk tujuan paragraf, tanyakan: <em>"Apa hubungan paragraf ini dengan paragraf sebelumnya?"</em> (Contoh: P3 memperluas dampak dari sekadar reputasi ke ancaman keamanan fisik/siber).</li>
+        <li><strong>Inference &amp; Author's Assumption:</strong> <em>Inference</em> = kesimpulan logis yang <strong>100% didukung premis teks</strong> tanpa melompat terlalu jauh. Jika teks bilang <em>"Cultivating a resilient digital identity does not necessitate abandoning online spaces"</em>, maka penulis <strong>pasti menolak</strong> gagasan menghapus seluruh media sosial sebagai satu-satunya solusi.</li>
+        <li><strong>Author's Tone / Attitude:</strong> Cek pilihan diksi (kata sifat &amp; kata kerja). Kata <em>"sobering reality", "hazards", "fallacy", "deliberate skepticism"</em> menunjukkan tone <strong>Cautionary &amp; Analytical</strong> (memperingatkan secara kritis dan terukur), BUKAN <em>Alarmist/Panicky</em> (panik berlebihan) dan BUKAN <em>Dismissive</em> (meremehkan).</li>
+        <li><strong>Pronoun / Demonstrative Reference:</strong> Baca mundur maksimal 1–2 kalimat. Cek kecocokan jumlah (tunggal vs jamak) dan peran logis. Khusus jebakan <strong>the former</strong> (yang disebut pertama) vs <strong>the latter</strong> (yang disebut kedua), garis bawahi dua objek pembandingnya sebelum menjawab.</li>
+        <li><strong>Vocabulary in Context:</strong> Abaikan arti kamus pertama jika tidak nyambung dengan konteks kalimat! Contoh di P2: <em>"feeds are not neutral town squares"</em>—<em>feeds</em> di sini bukan "makanan ternak", melainkan "linimasa/aliran konten". Substitusikan opsi jawaban langsung ke dalam kalimat teks untuk menguji kecocokan nuansa.</li>
+        <li><strong>Preceding / Following Paragraph:</strong> Untuk <em>Preceding</em> (paragraf sebelum teks), cek kalimat pertama P1 (biasanya merujuk topik yang baru saja dibahas). Untuk <em>Following</em> (paragraf sesudah teks), cek kalimat terakhir P4. Karena P4 ditutup dengan <em>"conscious steward of your own digital legacy"</em>, paragraf berikutnya paling logis membahas <strong>langkah praktis/studi kasus membangun jejak digital positif</strong> (misal: portofolio digital untuk karier/kuliah).</li>
+      </ol>
+    </div>
+
+    <div class="blk">
+      <span class="blk-num">05</span>
+      <h3>BANK KOSAKATA &amp; SINONIM HOTS UNIT 1</h3>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Kata di Teks</th>
+              <th>Sinonim / Parafrasa Soal</th>
+              <th>Arti Kontekstual</th>
+              <th>Contoh Pemakaian (B2–C1)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Curated</strong></td><td>Selectively arranged / filtered</td><td>Dipilih/disaring secara cermat</td><td><em>A curated online profile rarely reflects daily struggles.</em></td></tr>
+            <tr><td><strong>Indelible</strong></td><td>Permanent / ineradicable</td><td>Tak terhapuskan (permanen)</td><td><em>Deleted posts can still leave an indelible footprint.</em></td></tr>
+            <tr><td><strong>Ephemeral</strong></td><td>Transitory / short-lived</td><td>Sementara / cepat hilang</td><td><em>Unlike ephemeral chats, screenshots last forever.</em></td></tr>
+            <tr><td><strong>Illusory</strong></td><td>Deceptive / misleading</td><td>Semu / hanya ilusi</td><td><em>Complete anonymity on the web is largely illusory.</em></td></tr>
+            <tr><td><strong>Pervasive</strong></td><td>Ubiquitous / widespread</td><td>Merata / menyebar luas</td><td><em>Algorithmic bias has become pervasive in news feeds.</em></td></tr>
+            <tr><td><strong>Amplify</strong></td><td>Magnify / intensify / boost</td><td>Memperkuat / menyebarluaskan</td><td><em>Engagement metrics tend to amplify outrage.</em></td></tr>
+            <tr><td><strong>Scrutinize</strong></td><td>Examine critically / inspect</td><td>Memeriksa dengan saksama</td><td><em>Always scrutinize the URL before logging in.</em></td></tr>
+            <tr><td><strong>Inadvertently</strong></td><td>Unintentionally / unknowingly</td><td>Tanpa disengaja</td><td><em>Users inadvertently spread hoaxes by sharing too fast.</em></td></tr>
+            <tr><td><strong>Disinformation</strong></td><td>Deliberate falsehood / propaganda</td><td>Informasi palsu yang disengaja</td><td><em>Disinformation campaigns target polarized voters.</em></td></tr>
+            <tr><td><strong>Innocuous</strong></td><td>Harmless / seemingly benign</td><td>Tampak tidak berbahaya</td><td><em>Even innocuous selfies can reveal your home address.</em></td></tr>
+            <tr><td><strong>Malicious</strong></td><td>Hostile / ill-intentioned</td><td>Berniat jahat</td><td><em>Malicious actors exploit weak passwords.</em></td></tr>
+            <tr><td><strong>Abrasive</strong></td><td>Harsh / aggressive / hostile</td><td>Kasar / menyakitkan</td><td><em>Abrasive comments violate basic netiquette.</em></td></tr>
+            <tr><td><strong>Fallacy</strong></td><td>Misconception / flawed belief</td><td>Sesat pikir / anggapan keliru</td><td><em>Thinking you are invisible online is a dangerous fallacy.</em></td></tr>
+            <tr><td><strong>Insulate</strong></td><td>Shield / protect / isolate</td><td>Melindungi / mengisolasi dari</td><td><em>Screens do not insulate bullies from legal action.</em></td></tr>
+            <tr><td><strong>Resilient</strong></td><td>Robust / adaptable / strong</td><td>Tangguh / tahan banting</td><td><em>Critical thinking builds a resilient digital identity.</em></td></tr>
+            <tr><td><strong>Skepticism</strong></td><td>Healthy doubt / critical questioning</td><td>Sikap kritis / tidak mudah percaya</td><td><em>Approach viral infographics with deliberate skepticism.</em></td></tr>
+            <tr><td><strong>Steward</strong></td><td>Caretaker / responsible manager</td><td>Pengelola yang bertanggung jawab</td><td><em>Be a conscious steward of your personal data.</em></td></tr>
+            <tr><td><strong>Nuanced</strong></td><td>Subtle / multifaceted / balanced</td><td>Berimbang / tidak hitam-putih</td><td><em>Nuanced reporting rarely goes viral overnight.</em></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="blk">
+      <span class="blk-num">06</span>
+      <h3>DAFTAR JEBAKAN PENGECOH (DISTRACTOR RADAR)</h3>
+      <ol>
+        <li><strong>Jebakan Kata Ekstrem (Extreme Modifiers):</strong> Opsi yang memakai kata <em>always, solely, completely, never, must abandon</em> hampir pasti SALAH. Di teks P4, penulis menyarankan <em>"deliberate skepticism"</em>, bukan menghapus internet sepenuhnya.</li>
+        <li><strong>Benar di Dunia Nyata, Tapi Tidak Ada di Teks (Out-of-Context Truth):</strong> Misal, opsi bilang <em>"Governments should ban minors under 16 from social media."</em> Secara dunia nyata isu itu masuk akal, tapi teks X-Ray sama sekali tidak membahas regulasi pemerintah atau batas usia. Coret!</li>
+        <li><strong>Tertukar Sebab-Akibat (Reversed Causality):</strong> Teks menyatakan algoritma memperkuat konten emosional sehingga disinformasi viral. Pengecoh membaliknya: <em>"Disinformation forces platforms to invent new algorithms."</em></li>
+        <li><strong>Salah Tebak Makna "The Former / The Latter":</strong> Pembuat soal sengaja menaruh kata benda yang paling dekat secara fisik sebagai pengecoh, padahal rujukan gramatikalnya mengarah ke frasa klausa sebelumnya.</li>
+        <li><strong>Jebakan Fakta vs Opini Berbumbu Data:</strong> Siswa sering terkecoh menganggap kalimat yang mengandung istilah teknologi (<em>algorithm, privacy, cybersecurity</em>) otomatis adalah Fakta, padahal di dalamnya ada kata sifat subjektif (<em>harmful, irresponsible, superior</em>) yang menjadikannya Opini.</li>
+      </ol>
+    </div>
+
+    <div class="blk">
+      <span class="blk-num">07</span>
+      <h3>5 SOAL LATIHAN "BOSS LEVEL" (HOTS + MCMA) &amp; BEDAH ELIMINASI</h3>
+      <p class="unit-focus" style="margin-bottom:14px"><em>Semua soal di bawah ini berbasis teks <strong>"The Glass House of Curated Selves"</strong> pada Bagian 03.</em></p>
+
+      <div class="q-item">
+        <div class="q-meta"><span class="q-badge mcma">[MCMA - Pilih Lebih Dari 1]</span><span class="q-badge">PG Kompleks</span></div>
+        <div class="q-stem">1. Based on the passage, which of the following statements accurately reflect the author's arguments? (Choose more than one)</div>
+        <ul class="q-opts">
+          <li><strong>A.</strong> Social media platforms are intentionally designed to prioritize emotionally provocative material over balanced journalism.</li>
+          <li><strong>B.</strong> Deleting an embarrassing post guarantees that one's digital footprint remains completely spotless.</li>
+          <li><strong>C.</strong> Seemingly harmless personal details shared online can be weaponized by cybercriminals for targeted deception.</li>
+          <li><strong>D.</strong> The only effective way to safeguard one's digital legacy is to permanently disconnect from all multimodal platforms.</li>
+          <li><strong>E.</strong> Online hostility and vulnerability to phishing share a common root in users' misplaced sense of detachment from real-world consequences.</li>
+        </ul>
+        <details class="q-key">
+          <summary>Lihat Kunci &amp; Bedah Eliminasi</summary>
+          <div class="q-key-body">
+            <p><strong>Kunci: A, C, E</strong></p>
+            <ul>
+              <li><strong>A (BENAR):</strong> Bukti P2: <em>"engineered to maximize user retention by amplifying emotionally charged content... outperform nuanced, fact-checked reporting."</em></li>
+              <li><strong>B (SALAH — Contradictory):</strong> P1 menegaskan jejak digital itu <em>indelible</em> (tak terhapuskan) dan diarsipkan <em>indefinitely</em>.</li>
+              <li><strong>C (BENAR):</strong> Bukti P3: <em>"Oversharing seemingly innocuous details... provides malicious actors with the exact raw material needed for social engineering and phishing."</em></li>
+              <li><strong>D (SALAH — Too Extreme &amp; Contradictory):</strong> Kata <em>"The only effective way... permanently disconnect"</em> dibantah langsung oleh P4 (<em>"does not necessitate abandoning online spaces altogether"</em>).</li>
+              <li><strong>E (BENAR):</strong> Bukti P3 kalimat terakhir: <em>"Both the former and the latter stem from the same psychological fallacy: the belief that a screen insulates users from real-world accountability."</em></li>
+            </ul>
+          </div>
+        </details>
+      </div>
+
+      <div class="q-item">
+        <div class="q-meta"><span class="q-badge">[PG Biasa]</span><span class="q-badge">Inference &amp; Author's Tone</span></div>
+        <div class="q-stem">2. What can be inferred about the author's attitude toward young people's use of multimodal platforms?</div>
+        <ul class="q-opts">
+          <li><strong>A.</strong> Utterly dismissive, viewing online self-presentation as a purely narcissistic waste of time.</li>
+          <li><strong>B.</strong> Alarmist and fatalistic, convinced that users are powerless against data brokers and hackers.</li>
+          <li><strong>C.</strong> Cautionary yet constructive, acknowledging creative benefits while urging disciplined critical literacy.</li>
+          <li><strong>D.</strong> Uncritically enthusiastic, celebrating algorithmic curation as the future of community building.</li>
+          <li><strong>E.</strong> Indifferent, treating cyberbullying and disinformation as unavoidable side effects of modern life.</li>
+        </ul>
+        <details class="q-key">
+          <summary>Lihat Kunci &amp; Bedah Eliminasi</summary>
+          <div class="q-key-body">
+            <p><strong>Kunci: C</strong></p>
+            <ul>
+              <li><strong>C (BENAR):</strong> Penulis mengakui sisi positif di P1 (<em>"fosters creative expression and community belonging"</em>) lalu memberi peringatan sekaligus solusi praktis di P4 (<em>"deliberate skepticism and ethical restraint"</em>).</li>
+              <li><strong>A (SALAH — Too Extreme / Contradictory):</strong> Penulis tidak menyebutnya <em>purely narcissistic</em>; ia mengakui nilai kreativitasnya.</li>
+              <li><strong>B (SALAH — Too Extreme):</strong> Penulis tidak <em>fatalistic</em> (pasrah); P4 justru menekankan bahwa pengguna masih punya kendali (<em>conscious steward</em>).</li>
+              <li><strong>D (SALAH — Contradictory):</strong> Penulis mengkritik bias algoritma secara tajam di P2, bukan memujinya tanpa kritik.</li>
+              <li><strong>E (SALAH — Contradictory):</strong> Penulis jelas peduli (bukan <em>indifferent</em>/masa bodoh), terlihat dari seruan etika di P4.</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+
+      <div class="q-item">
+        <div class="q-meta"><span class="q-badge">[PG Biasa]</span><span class="q-badge">Purpose of Specific Paragraph &amp; Text Structure</span></div>
+        <div class="q-stem">3. How does Paragraph 3 function in relation to Paragraph 2?</div>
+        <ul class="q-opts">
+          <li><strong>A.</strong> It refutes the claim in Paragraph 2 that algorithms contribute to the spread of disinformation.</li>
+          <li><strong>B.</strong> It shifts the focus from cognitive and informational manipulation to direct personal security and interpersonal ethics.</li>
+          <li><strong>C.</strong> It provides statistical evidence proving that phishing is more dangerous than partisan outrage.</li>
+          <li><strong>D.</strong> It introduces a historical timeline of how netiquette evolved alongside social engineering.</li>
+          <li><strong>E.</strong> It summarizes the practical privacy settings users must configure before posting infographics.</li>
+        </ul>
+        <details class="q-key">
+          <summary>Lihat Kunci &amp; Bedah Eliminasi</summary>
+          <div class="q-key-body">
+            <p><strong>Kunci: B</strong></p>
+            <ul>
+              <li><strong>B (BENAR):</strong> P2 fokus pada bias algoritma dan disinformasi (<em>cognitive/informational manipulation</em>). P3 membuka dengan <em>"Beyond reputational hazards..."</em> lalu masuk ke <em>cybersecurity threats</em> (keamanan personal) dan <em>netiquette/cyberbullying</em> (etika interpersonal).</li>
+              <li><strong>A (SALAH — Contradictory):</strong> P3 menambah dimensi masalah baru, bukan membantah P2.</li>
+              <li><strong>C (SALAH — Out of Context):</strong> Tidak ada data statistik sama sekali di P3.</li>
+              <li><strong>D (SALAH — Out of Context):</strong> Tidak ada kronologi sejarah (<em>historical timeline</em>) di P3.</li>
+              <li><strong>E (SALAH — Wrong Paragraph):</strong> Pengaturan privasi (<em>privacy configurations</em>) dibahas di P4, bukan P3.</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+
+      <div class="q-item">
+        <div class="q-meta"><span class="q-badge">[PG Biasa]</span><span class="q-badge">Vocab-in-Context &amp; Reference</span></div>
+        <div class="q-stem">4. In Paragraph 3, the word <em>"innocuous"</em> is closest in meaning to ______, and the phrase <em>"the latter"</em> refers to ______.</div>
+        <ul class="q-opts">
+          <li><strong>A.</strong> confidential — social engineering attacks</li>
+          <li><strong>B.</strong> trivial — real-time vacation updates</li>
+          <li><strong>C.</strong> harmless — abrasive online conduct leading to cyberbullying</li>
+          <li><strong>D.</strong> deceptive — the illusion of anonymity</li>
+          <li><strong>E.</strong> outdated — tangible cybersecurity threats</li>
+        </ul>
+        <details class="q-key">
+          <summary>Lihat Kunci &amp; Bedah Eliminasi</summary>
+          <div class="q-key-body">
+            <p><strong>Kunci: C</strong></p>
+            <ul>
+              <li><strong>C (BENAR):</strong> <em>Innocuous</em> = tampak tidak berbahaya (<em>harmless</em>), dicontohkan dengan logo sekolah atau nama hewan peliharaan. Di P3, dua masalah yang dibahas adalah (1) <em>cybersecurity threats / oversharing</em> (<em>the former</em>) dan (2) <em>abrasive online conduct / cyberbullying</em> (<em>the latter</em>).</li>
+              <li><strong>A, B, D, E (SALAH — Vocab &amp; Reference Trap):</strong> <em>Innocuous</em> bukan <em>confidential</em> (rahasia), bukan <em>deceptive</em> (menipu), dan bukan <em>outdated</em> (usang). Opsi B menjebak dengan <em>trivial</em> (lumayan dekat), tapi rujukan <em>the latter</em>-nya keliru karena menunjuk contoh kecil, bukan isu kedua.</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+
+      <div class="q-item">
+        <div class="q-meta"><span class="q-badge">[PG Biasa]</span><span class="q-badge">Grammar-in-Context: Subject vs. Object Question &amp; Prepositional Sequence</span></div>
+        <div class="q-stem">5. Which of the following sentences is grammatically CORRECT and aligned with the passage's context?</div>
+        <ul class="q-opts">
+          <li><strong>A.</strong> Who did engineer social media feeds to amplify emotionally charged content?</li>
+          <li><strong>B.</strong> Prior to you share an unverified infographic, you should scrutinize its original source.</li>
+          <li><strong>C.</strong> What makes online interactions fundamentally different from face-to-face conversations?</li>
+          <li><strong>D.</strong> Can you explain who controls the narrative does depend on user habits?</li>
+          <li><strong>E.</strong> Which cybersecurity threats does oversharing innocuous details triggers?</li>
+        </ul>
+        <details class="q-key">
+          <summary>Lihat Kunci &amp; Bedah Eliminasi</summary>
+          <div class="q-key-body">
+            <p><strong>Kunci: C</strong></p>
+            <ul>
+              <li><strong>C (BENAR):</strong> Ini adalah <strong>Subject Question</strong> yang sempurna: <em>What</em> sebagai subjek tunggal langsung diikuti kata kerja <em>makes</em> (tanpa auxiliary <em>does</em>).</li>
+              <li><strong>A (SALAH — Grammar Trap: Subject Question):</strong> Menanyakan subjek (<em>Who</em>), jadi haram memakai <em>did</em>. Seharusnya: <em>"Who engineered..."</em></li>
+              <li><strong>B (SALAH — Grammar Trap: Preposition):</strong> <em>Prior to</em> wajib diikuti Noun/V-ing (<em>Prior to sharing...</em>), bukan klausa S+V (<em>you share</em>).</li>
+              <li><strong>D (SALAH — Grammar Trap: Embedded Question):</strong> Struktur rusak dan redundan (<em>controls ... does depend</em>).</li>
+              <li><strong>E (SALAH — Grammar Trap: Object Question):</strong> Setelah auxiliary <em>does</em>, kata kerja wajib kembali ke V1 (<em>trigger</em>), bukan <em>triggers</em>.</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== UNIT 2 ==================== -->
+  <section class="unit-sec" id="u2">
+    <div class="unit-head">
+      <div>
+        <span class="kicker">UNIT 2 &middot; DESCRIPTIVE TEXT (SENSORY IMAGERY &amp; ENVIRONMENTAL CONSERVATION)</span>
+        <h2>UNIT 2: Love Your Environment (Descriptive Text)</h2>
+        <p class="unit-focus">Fokus: Identification &amp; Description, 5 Pancaindra (Sensory Imagery), Urutan Kata Sifat (OSASCOMP), Simple Present Tense, Action vs Linking Verbs, Pembeda Descriptive vs Report Text</p>
+      </div>
+      <label class="done-check"><input type="checkbox" data-done="u2"> Sudah Paham</label>
+    </div>
+
+    <div class="blk">
+      <span class="blk-num">01</span>
+      <h3>BEDAH KONSEP &amp; ANATOMI STRUKTUR (ANTI-TERTUKAR)</h3>
+      <p><strong>Descriptive Text</strong> melukiskan <strong>satu objek spesifik dan unik</strong> (satu tempat, satu ekosistem tertentu, satu bangunan, atau satu individu) sehingga pembaca seolah-olah bisa melihat, mendengar, mencium, dan merasakannya langsung. Di soal HOTS, Descriptive Text sering dibalut tema ekologi atau konservasi untuk mengecoh siswa agar mengiranya sebagai Report Text atau Analytical Exposition.</p>
+
+      <h4>Variasi Tujuan Komunikatif (Social Function) di Soal Sulit</h4>
+      <ul>
+        <li><strong>To vividly portray the ecological uniqueness of...</strong> (melukiskan secara hidup keunikan ekologis suatu tempat spesifik).</li>
+        <li><strong>To evoke sensory appreciation and environmental awareness toward...</strong> (membangkitkan apresiasi indrawi dan kesadaran lingkungan terhadap objek tertentu).</li>
+        <li><strong>To depict the distinctive physical and atmospheric qualities of...</strong> (menggambarkan ciri fisik dan atmosfer khas suatu lokasi).</li>
+        <li><strong>To immerse readers in the fragile beauty of...</strong> (membawa pembaca larut dalam keindahan rapuh suatu situs alam).</li>
+      </ul>
+
+      <h4>Anatomi Struktur &amp; Pembeda Tajam dari Report Text</h4>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Struktur</th>
+              <th>Fungsi Spesifik</th>
+              <th>Kalimat Pemicu (Clue)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Identification</strong> (Paragraf 1)</td>
+              <td>Memperkenalkan <strong>satu objek spesifik</strong> (nama diri/<em>proper noun</em>, lokasi eksak, konteks unik) yang akan dideskripsikan.</td>
+              <td><em>"Nestled along the southern coast of Lombok, <strong>Tanjung Aan Bay</strong> is..."</em> (Ada nama tempat spesifik, bukan <em>"Beaches in general"</em>).</td>
+            </tr>
+            <tr>
+              <td><strong>Description</strong> (Paragraf 2–dst.)</td>
+              <td>Merinci bagian, kualitas, karakteristik, dan pengalaman <strong>5 pancaindra (Sensory Imagery)</strong>: visual, auditory, olfactory, tactile, gustatory.</td>
+              <td>Penuh <em>adjective phrase</em> kaya, kata kerja indrawi (<em>smells of, echoes with, feels velvety</em>), dan suasana subjektif/estetis.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="rule-note">
+        <strong>Aturan Besi Anti-Tertukar (Descriptive vs Report):</strong> Jika subjeknya <strong>spesifik/tunggal</strong> (<em>Komodo National Park, My Grandmother's Mangrove Garden</em>) dan bahasanya <strong>evokatif/indrawi</strong> &rarr; <strong>Descriptive Text</strong>. Jika subjeknya <strong>kategori umum/ilmiah</strong> (<em>Mangrove Ecosystems, Coral Reefs in General</em>) dan bahasanya <strong>objektif/klasifikatif</strong> &rarr; <strong>Report Text</strong>.
+      </div>
+    </div>
+
+    <div class="blk">
+      <span class="blk-num">02</span>
+      <h3>BEDAH GRAMMAR &amp; LANGUAGE FEATURES (FOKUS JEBAKAN UJIAN)</h3>
+
+      <h4>A. 5 Sensory Imagery (Penggambaran Pancaindra)</h4>
+      <ul>
+        <li><strong>Visual (Penglihatan):</strong> <em>emerald-tinted canopy, translucent turquoise shallows, jagged limestone cliffs.</em></li>
+        <li><strong>Auditory (Pendengaran):</strong> <em>rhythmic lapping of waves, rustling mangrove leaves, piercing cicada chorus.</em></li>
+        <li><strong>Olfactory (Penciuman):</strong> <em>briny sea breeze, pungent aroma of wet peat, earthy scent of damp moss.</em></li>
+        <li><strong>Tactile (Perabaan):</strong> <em>velvety white sand, coarse volcanic pebbles, humid coastal air clinging to the skin.</em></li>
+        <li><strong>Gustatory (Pengecapan):</strong> <em>salty mist on the lips, crisp mineral tang of mountain spring water.</em></li>
+      </ul>
+
+      <h4>B. Adjective Phrase &amp; Urutan Kata Sifat (OSASCOMP)</h4>
+      <p>Saat beberapa kata sifat menumpuk di depan kata benda, bahasa Inggris mewajibkan urutan baku <strong>OSASCOMP</strong>:</p>
+      <p><strong>Opinion</strong> (<em>breathtaking, fragile</em>) &rarr; <strong>Size</strong> (<em>vast, towering</em>) &rarr; <strong>Age</strong> (<em>ancient, century-old</em>) &rarr; <strong>Shape</strong> (<em>winding, jagged</em>) &rarr; <strong>Color</strong> (<em>emerald, sun-bleached</em>) &rarr; <strong>Origin</strong> (<em>Indonesian, tropical</em>) &rarr; <strong>Material</strong> (<em>limestone, wooden</em>) &rarr; <strong>Purpose</strong> (<em>conservation, nesting</em>) + <strong>NOUN</strong>.</p>
+      <p>Contoh benar: <em>a breathtaking (O) sprawling (S) ancient (A) emerald (C) tropical (O) mangrove (M) sanctuary (N).</em></p>
+
+      <h4>C. Simple Present Tense + Action vs. Linking Verbs</h4>
+      <ul>
+        <li><strong>Simple Present Tense:</strong> Digunakan karena ciri fisik dan suasana tempat tersebut berlaku permanen/faktual saat ini (<em>The river winds..., The roots anchor...</em>).</li>
+        <li><strong>Linking Verbs (Stative/Sensory):</strong> <em>be, seem, appear, remain, feel, smell, sound, taste, look.</em> Wajib diikuti <strong>Adjective</strong>, BUKAN Adverb! Contoh: <em>The air smells <strong>fresh</strong></em> (bukan <em>freshly</em>).</li>
+        <li><strong>Action Verbs:</strong> Menggambarkan gerak dinamis alam (<em>cascade, sway, shimmer, shelter, absorb</em>). Diikuti <strong>Adverb</strong>. Contoh: <em>The canopy sways <strong>gently</strong>.</em></li>
+      </ul>
+
+      <h4>Jebakan Grammar Maut (Unit 2)</h4>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Pasangan Jebakan</th>
+              <th>Bentuk SALAH</th>
+              <th>Bentuk BENAR &amp; Logika</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Urutan OSASCOMP</strong></td>
+              <td><span class="tag-bad">SALAH</span> <em>an ancient breathtaking limestone jagged cliff</em></td>
+              <td><span class="tag-ok">BENAR</span> <em>a breathtaking (O) ancient (A) jagged (Sh) limestone (M) cliff.</em> Opinion selalu di depan!</td>
+            </tr>
+            <tr>
+              <td><strong>Linking Verb + Adj vs Adv</strong></td>
+              <td><span class="tag-bad">SALAH</span> <em>The coastal breeze feels refreshingly.</em></td>
+              <td><span class="tag-ok">BENAR</span> <em>The coastal breeze feels refreshing.</em> (<em>Feels</em> di sini adalah linking verb = terasa).</td>
+            </tr>
+            <tr>
+              <td><strong>Participle Adjective (-ing vs -ed)</strong></td>
+              <td><span class="tag-bad">SALAH</span> <em>Visitors are mesmerizing by the untouched reef.</em></td>
+              <td><span class="tag-ok">BENAR</span> <em>Visitors are mesmerized</em> (merasa terpesona) <em>by the mesmerizing</em> (memesona) <em>reef.</em></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="blk">
+      <span class="blk-num">03</span>
+      <h3>X-RAY TEKS CONTOH (LEVEL UJIAN SULIT + BEDAH KALIMAT)</h3>
+      <div class="xray-legend">
+        <strong>Legenda Highlight X-Ray:</strong>
+        <span><i class="swatch" style="background:var(--m-str)"></i> Struktur &amp; Metafora Kunci</span>
+        <span><i class="swatch" style="background:var(--m-grm)"></i> OSASCOMP &amp; Linking Verbs</span>
+        <span><i class="swatch" style="background:var(--m-ref)"></i> Sensory Imagery &amp; Reference</span>
+      </div>
+
+      <article class="passage">
+        <h4>Wae Rebo's Cloud-Kissed Sanctuary: Where Ancestral Architecture Meets Untamed Forest</h4>
+        <p><span class="p-tag">[P1 — Identification]</span>Perched at an altitude of 1,200 meters in the remote highlands of Flores, East Nusa Tenggara, <mark class="m-str">the traditional village of Wae Rebo</mark> rests inside a natural amphitheater of mist-shrouded mountains. Accessible only via a strenuous three-hour trek through dense rainforest, this secluded Manggarai settlement stands as a rare testament to harmonious coexistence between human habitation and fragile montane ecology. <mark class="m-ref">At its heart</mark> sit <mark class="m-grm">seven iconic, towering, conical thatched houses</mark> known as <em>Mbaru Niang</em>, arranged in a deliberate semicircle around a sacred stone altar.</p>
+        <p><span class="p-tag">[P2 — Visual &amp; Tactile Description]</span>As dawn breaks, <mark class="m-ref">gossamer ribbons of cool, damp fog</mark> drift lazily across the dark palm-fiber roofs, softening the sharp silhouettes of the surrounding peaks. The village's central courtyard, paved with <mark class="m-ref">smooth, rain-slicked volcanic stones</mark>, <mark class="m-grm">feels brisk</mark> beneath bare feet. Every structural timber of the <em>Mbaru Niang</em>—crafted without a single iron nail—retains the <mark class="m-ref">rough, weathered grain</mark> of local worok wood, bound tightly with resilient rattan lashings that flex effortlessly against fierce highland gusts.</p>
+        <p><span class="p-tag">[P3 — Auditory, Olfactory &amp; Gustatory Description]</span>Unlike the cacophony of urban lowlands, Wae Rebo's soundscape <mark class="m-grm">remains remarkably serene</mark>. The <mark class="m-ref">rhythmic rustling of ancient bamboo groves</mark> mingles with the distant, crystalline trickle of mountain springs and the occasional melodic call of endemic Flores songbirds. Meanwhile, the crisp mountain air carries a <mark class="m-ref">rich, earthy bouquet</mark>: damp moss, smoldering hearth wood, and freshly roasted organic arabica coffee beans drying on woven mats. A single sip of <mark class="m-ref">this highland brew</mark> leaves a <mark class="m-ref">velvety, subtly smoky sweetness lingering on the palate</mark>.</p>
+        <p><span class="p-tag">[P4 — Ecological Vulnerability &amp; Impression]</span>Yet, beneath this tranquil grandeur lies an unmistakable ecological delicacy. <mark class="m-str">The surrounding virgin forest acts as a living sponge, absorbing torrential monsoon rains and shielding the valley from catastrophic landslides.</mark> Because the villagers enforce strict customary laws prohibiting indiscriminate logging, the watershed <mark class="m-grm">remains pristine</mark>. Leaving Wae Rebo, visitors rarely depart with mere photographs; instead, <mark class="m-ref">they</mark> carry an enduring sensory imprint of how reverence for nature can sustain both heritage and biodiversity.</p>
+      </article>
+
+      <h4>Bedah X-Ray Teks</h4>
+      <ul>
+        <li><strong>Struktur:</strong> <strong>[P1]</strong> Identification (objek tunggal spesifik: <em>Wae Rebo</em> di Flores). <strong>[P2]</strong> Description fokus Visual &amp; Tactile (<em>gossamer ribbons, smooth rain-slicked stones, rough weathered grain</em>). <strong>[P3]</strong> Description fokus Auditory, Olfactory &amp; Gustatory (<em>rhythmic rustling, earthy bouquet, velvety smoky sweetness</em>). <strong>[P4]</strong> Ecological significance &amp; closing impression (bukan Recommendation Hortatory karena tidak menyuruh pembaca melakukan tindakan).</li>
+        <li><strong>Rujukan (Reference):</strong> <em>"At its heart"</em> (P1) &rarr; <em>the traditional village of Wae Rebo</em>. <em>"this highland brew"</em> (P3) &rarr; <em>freshly roasted organic arabica coffee</em>. <em>"they"</em> (P4) &rarr; <em>visitors</em>.</li>
+        <li><strong>Grammar Highlight:</strong> OSASCOMP di P1: <em>seven iconic (O) towering (S) conical (Sh) thatched (M) houses</em>. Linking verbs: <em>feels brisk</em> (P2), <em>remains remarkably serene</em> (P3), <em>remains pristine</em> (P4).</li>
+      </ul>
+    </div>
+
+    <div class="blk">
+      <span class="blk-num">04</span>
+      <h3>RADAR SOAL HOTS READING COMPREHENSION (TACTICAL GUIDE)</h3>
+      <ol>
+        <li><strong>Sensory Imagery Identification:</strong> Soal sering bertanya <em>"Which sense is primarily appealed to in Paragraph 3?"</em> Cek kata kunci: <em>soundscape/rustling/melodic</em> = Auditory; <em>bouquet/smoldering/roasted</em> = Olfactory; <em>sip/velvety sweetness/palate</em> = Gustatory.</li>
+        <li><strong>Descriptive vs. Report Trap:</strong> Jika ditanya <em>"Why is this text classified as Descriptive rather than Report?"</em>, jawabannya: karena fokus pada <strong>satu situs unik spesifik (Wae Rebo)</strong> dengan <strong>bahasa imajeri indrawi yang hidup</strong>, bukan klasifikasi ilmiah desa adat secara umum.</li>
+        <li><strong>Inference from Metaphor:</strong> Di P4, frasa <em>"acts as a living sponge"</em> menyiratkan bahwa jika hutan ditebang, lembah Wae Rebo akan rentan terhadap longsor dan krisis air.</li>
+        <li><strong>Author's Tone:</strong> Diksi <em>harmonious, serene, tranquil grandeur, reverence</em> menunjukkan tone <strong>Reverent / Appreciative / Admiring</strong> (penuh kekaguman dan hormat).</li>
+      </ol>
+    </div>
+
+    <div class="blk">
+      <span class="blk-num">05</span>
+      <h3>BANK KOSAKATA &amp; SINONIM HOTS UNIT 2</h3>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Kata di Teks</th>
+              <th>Sinonim / Parafrasa Soal</th>
+              <th>Arti Kontekstual</th>
+              <th>Contoh Pemakaian</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Secluded</strong></td><td>Isolated / tucked away</td><td>Terpencil / tersembunyi</td><td><em>A secluded cove untouched by mass tourism.</em></td></tr>
+            <tr><td><strong>Strenuous</strong></td><td>Arduous / physically demanding</td><td>Melelahkan / berat</td><td><em>The strenuous climb rewards hikers with clean air.</em></td></tr>
+            <tr><td><strong>Mist-shrouded</strong></td><td>Fog-enveloped / veiled in mist</td><td>Diselimuti kabut</td><td><em>Mist-shrouded ridges dominate the horizon.</em></td></tr>
+            <tr><td><strong>Gossamer</strong></td><td>Delicate / sheer / filmy</td><td>Tipis dan halus</td><td><em>Gossamer clouds drift over the canopy.</em></td></tr>
+            <tr><td><strong>Weathered</strong></td><td>Aged / worn by elements</td><td>Lapuk alami / teruji cuaca</td><td><em>Weathered cliffs bear the marks of centuries.</em></td></tr>
+            <tr><td><strong>Cacophony</strong></td><td>Harsh noise / clamor</td><td>Kebisingan yang mengganggu</td><td><em>Escaping the cacophony of city traffic.</em></td></tr>
+            <tr><td><strong>Serene</strong></td><td>Tranquil / peaceful / placid</td><td>Tenang / damai</td><td><em>The lagoon remains serene at sunrise.</em></td></tr>
+            <tr><td><strong>Endemic</strong></td><td>Native / indigenous to one area</td><td>Asli / hanya ada di wilayah itu</td><td><em>Endemic orchids thrive in the humid valley.</em></td></tr>
+            <tr><td><strong>Bouquet</strong></td><td>Fragrance / rich aroma</td><td>Aroma khas yang kaya</td><td><em>The forest floor emits an earthy bouquet.</em></td></tr>
+            <tr><td><strong>Palate</strong></td><td>Sense of taste</td><td>Indra pengecap / lidah</td><td><em>A crisp mineral finish on the palate.</em></td></tr>
+            <tr><td><strong>Grandeur</strong></td><td>Magnificence / splendor</td><td>Kemegahan</td><td><em>The quiet grandeur of the ancient canyon.</em></td></tr>
+            <tr><td><strong>Torrential</strong></td><td>Heavy / pouring / relentless</td><td>Sangat deras (hujan)</td><td><em>Mangrove roots withstand torrential storms.</em></td></tr>
+            <tr><td><strong>Indiscriminate</strong></td><td>Unselective / reckless</td><td>Membabi buta / sembarangan</td><td><em>Indiscriminate logging destroys watersheds.</em></td></tr>
+            <tr><td><strong>Pristine</strong></td><td>Unspoiled / untouched / pure</td><td>Murni / belum tercemar</td><td><em>Efforts to keep the coral reef pristine.</em></td></tr>
+            <tr><td><strong>Reverence</strong></td><td>Deep respect / veneration</td><td>Rasa hormat mendalam</td><td><em>Customary laws reflect reverence for nature.</em></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="blk">
+      <span class="blk-num">06</span>
+      <h3>DAFTAR JEBAKAN PENGECOH (DISTRACTOR RADAR)</h3>
+      <ol>
+        <li><strong>Mengira Deskripsi Ekologi = Hortatory Exposition:</strong> Hanya karena teks membahas pelestarian alam (<em>customary laws prohibiting logging</em>), siswa mengira tujuannya <em>"to persuade readers to stop logging"</em>. Cek apakah ada ajakan/modal <em>should/must</em>! Jika tidak ada, itu tetap Descriptive.</li>
+        <li><strong>Tertukar Indrawi (Sensory Trap):</strong> Frasa <em>"velvety sweetness"</em> bisa mengecoh ke Tactile karena ada kata <em>velvety</em>, padahal diikuti <em>sweetness lingering on the palate</em> &rarr; dominan <strong>Gustatory</strong>.</li>
+        <li><strong>Jebakan Makna Kedua:</strong> Kata <em>"bouquet"</em> di P3 bukan karangan bunga, melainkan <strong>aroma/wewangian khas</strong>.</li>
+        <li><strong>Generalisasi Berlebihan (Too Broad):</strong> Opsi yang menyebut <em>"The text explains traditional architecture across Indonesia"</em> SALAH karena teks hanya fokus pada satu desa (Wae Rebo).</li>
+      </ol>
+    </div>
+
+    <div class="blk">
+      <span class="blk-num">07</span>
+      <h3>5 SOAL LATIHAN "BOSS LEVEL" (HOTS + MCMA) &amp; BEDAH ELIMINASI</h3>
+
+      <div class="q-item">
+        <div class="q-meta"><span class="q-badge mcma">[MCMA - Pilih Lebih Dari 1]</span><span class="q-badge">Pilih SEMUA pernyataan yang benar</span></div>
+        <div class="q-stem">1. Which of the following statements are supported by the passage about Wae Rebo?</div>
+        <ul class="q-opts">
+          <li><strong>A.</strong> The structural integrity of <em>Mbaru Niang</em> relies on traditional joinery and natural bindings rather than metal fasteners.</li>
+          <li><strong>B.</strong> Wae Rebo is easily reachable by paved highway, making it a bustling hub of urban tourism.</li>
+          <li><strong>C.</strong> The surrounding rainforest plays a crucial hydrological role in preventing soil erosion and landslides.</li>
+          <li><strong>D.</strong> Local customary regulations actively contribute to maintaining the purity of the village's water sources.</li>
+          <li><strong>E.</strong> Paragraph 3 appeals exclusively to the reader's sense of sight.</li>
+        </ul>
+        <details class="q-key">
+          <summary>Lihat Kunci &amp; Bedah Eliminasi</summary>
+          <div class="q-key-body">
+            <p><strong>Kunci: A, C, D</strong></p>
+            <ul>
+              <li><strong>A (BENAR):</strong> P2 <em>"crafted without a single iron nail... bound tightly with resilient rattan lashings."</em></li>
+              <li><strong>B (SALAH — Contradictory):</strong> P1 <em>"Accessible only via a strenuous three-hour trek"</em>, bukan jalan raya beraspal.</li>
+              <li><strong>C (BENAR):</strong> P4 <em>"living sponge, absorbing torrential monsoon rains and shielding the valley from catastrophic landslides."</em></li>
+              <li><strong>D (BENAR):</strong> P4 <em>"strict customary laws... the watershed remains pristine."</em></li>
+              <li><strong>E (SALAH — Too Extreme/Contradictory):</strong> P3 menggunakan Auditory, Olfactory, dan Gustatory.</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+
+      <div class="q-item">
+        <div class="q-meta"><span class="q-badge">[PG Biasa]</span><span class="q-badge">Purpose &amp; Genre Distinction</span></div>
+        <div class="q-stem">2. Why is the passage best categorized as a Descriptive Text rather than a Report Text?</div>
+        <ul class="q-opts">
+          <li><strong>A.</strong> It argues that the government must fund highland coffee farmers.</li>
+          <li><strong>B.</strong> It presents a chronological legend about the founders of Flores.</li>
+          <li><strong>C.</strong> It focuses on one specific, named location using vivid multisensory imagery.</li>
+          <li><strong>D.</strong> It scientifically classifies all types of montane rainforests in Southeast Asia.</li>
+          <li><strong>E.</strong> It uses past tense throughout to recount a personal vacation.</li>
+        </ul>
+        <details class="q-key">
+          <summary>Lihat Kunci &amp; Bedah Eliminasi</summary>
+          <div class="q-key-body">
+            <p><strong>Kunci: C</strong></p>
+            <ul>
+              <li><strong>C (BENAR):</strong> Fokus satu tempat spesifik (Wae Rebo) + imajeri pancaindra.</li>
+              <li><strong>A (SALAH):</strong> Itu Hortatory. <strong>B (SALAH):</strong> Itu Narrative. <strong>D (SALAH):</strong> Itu definisi Report Text. <strong>E (SALAH):</strong> Teks memakai Simple Present Tense, bukan Past Tense (Recount).</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+
+      <div class="q-item">
+        <div class="q-meta"><span class="q-badge">[PG Biasa]</span><span class="q-badge">Inference &amp; Tone</span></div>
+        <div class="q-stem">3. What can be inferred from the metaphor <em>"acts as a living sponge"</em> in Paragraph 4?</div>
+        <ul class="q-opts">
+          <li><strong>A.</strong> The forest floor is artificially engineered using synthetic absorbent materials.</li>
+          <li><strong>B.</strong> Clearing the surrounding forest would drastically heighten the village's vulnerability to monsoon landslides.</li>
+          <li><strong>C.</strong> Wae Rebo suffers from chronic drought due to excessive water absorption by trees.</li>
+          <li><strong>D.</strong> The villagers harvest wild sea sponges from nearby mountain springs.</li>
+          <li><strong>E.</strong> Customary laws have failed to stop torrential rains from damaging the altar.</li>
+        </ul>
+        <details class="q-key">
+          <summary>Lihat Kunci &amp; Bedah Eliminasi</summary>
+          <div class="q-key-body">
+            <p><strong>Kunci: B</strong></p>
+            <ul>
+              <li><strong>B (BENAR):</strong> Jika hutan berfungsi menyerap hujan deras untuk melindungi lembah dari longsor, maka penebangan hutan otomatis meningkatkan risiko longsor.</li>
+              <li><strong>A, C, D, E (SALAH — Out of Context / Contradictory).</strong></li>
+            </ul>
+          </div>
+        </details>
+      </div>
+
+      <div class="q-item">
+        <div class="q-meta"><span class="q-badge">[PG Biasa]</span><span class="q-badge">Vocab-in-Context</span></div>
+        <div class="q-stem">4. In Paragraph 3, the word <em>"cacophony"</em> is most nearly OPPOSITE in meaning to ______, while <em>"bouquet"</em> means ______.</div>
+        <ul class="q-opts">
+          <li><strong>A.</strong> clamor — floral arrangement</li>
+          <li><strong>B.</strong> tranquility — rich aroma</li>
+          <li><strong>C.</strong> silence — woven mat</li>
+          <li><strong>D.</strong> melody — bitter aftertaste</li>
+          <li><strong>E.</strong> chaos — dense fog</li>
+        </ul>
+        <details class="q-key">
+          <summary>Lihat Kunci &amp; Bedah Eliminasi</summary>
+          <div class="q-key-body">
+            <p><strong>Kunci: B</strong></p>
+            <ul>
+              <li><strong>B (BENAR):</strong> <em>Cacophony</em> = kebisingan kacau; lawannya = <em>tranquility</em> (ketenangan). <em>Bouquet</em> dalam konteks penciuman P3 = <em>rich aroma</em>.</li>
+              <li><strong>A (SALAH):</strong> <em>Clamor</em> adalah sinonim (bukan antonim), dan <em>floral arrangement</em> makna harfiah yang salah konteks.</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+
+      <div class="q-item">
+        <div class="q-meta"><span class="q-badge">[PG Biasa]</span><span class="q-badge">Grammar-in-Context: OSASCOMP &amp; Linking Verb</span></div>
+        <div class="q-stem">5. Choose the sentence that follows standard English adjective order and linking verb rules.</div>
+        <ul class="q-opts">
+          <li><strong>A.</strong> The highland morning air smells crisply and refreshing.</li>
+          <li><strong>B.</strong> Wae Rebo preserves seven conical towering wooden ancient houses.</li>
+          <li><strong>C.</strong> Visitors stand amazed before the breathtaking, ancient, conical, thatched sanctuary.</li>
+          <li><strong>D.</strong> The rain-slicked volcanic courtyard feels smoothly beneath bare feet.</li>
+          <li><strong>E.</strong> They drank an organic delicious freshly roasted highland coffee.</li>
+        </ul>
+        <details class="q-key">
+          <summary>Lihat Kunci &amp; Bedah Eliminasi</summary>
+          <div class="q-key-body">
+            <p><strong>Kunci: C</strong></p>
+            <ul>
+              <li><strong>C (BENAR):</strong> <em>amazed</em> (participle -ed untuk perasaan manusia) + urutan OSASCOMP tepat: <em>breathtaking</em> (O), <em>ancient</em> (A), <em>conical</em> (Sh), <em>thatched</em> (M).</li>
+              <li><strong>A &amp; D (SALAH — Grammar Trap):</strong> Linking verb (<em>smells, feels</em>) wajib diikuti Adjective (<em>crisp, smooth</em>), bukan Adverb (<em>crisply, smoothly</em>).</li>
+              <li><strong>B &amp; E (SALAH — OSASCOMP Trap):</strong> Urutan salah; Opinion (<em>delicious</em>) harus di depan.</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== UNIT 3 ==================== -->
+  <section class="unit-sec" id="u3">
+    <div class="unit-head">
+      <div>
+        <span class="kicker">UNIT 3 &middot; NARRATIVE TEXT (FANTASY FICTION &amp; IMPLICIT MORAL VALUE)</span>
+        <h2>UNIT 3: Fantasy (Narrative Text)</h2>
+        <p class="unit-focus">Fokus: Plot Detail (Orientation–Complication–Climax–Resolution–Coda), Direct vs Indirect Characterization, Implicit Moral Value, Past Tenses (Past Perfect!), Direct–Indirect Speech</p>
+      </div>
+      <label class="done-check"><input type="checkbox" data-done="u3"> Sudah Paham</label>
+    </div>
+
+    <div class="blk">
+      <span class="blk-num">01</span>
+      <h3>BEDAH KONSEP &amp; ANATOMI STRUKTUR (ANTI-TERTUKAR)</h3>
+      <p><strong>Narrative Text (Fantasy)</strong> bukan sekadar dongeng pengantar tidur. Di level ujian SMA/UTBK, teks fantasi digunakan untuk menguji kemampuan membaca <strong>konflik psikologis, perubahan karakter (character arc), ironi</strong>, dan <strong>amanat tersirat (implicit moral value)</strong> yang sama sekali tidak ditulis gamblang di akhir cerita.</p>
+
+      <h4>Variasi Tujuan Komunikatif (Social Function) di Soal Sulit</h4>
+      <ul>
+        <li><strong>To engage readers imaginatively while conveying a subtle moral reflection on...</strong> (memikat imajinasi pembaca sambil menyampaikan refleksi moral halus tentang...).</li>
+        <li><strong>To illustrate the consequences of hubris / greed / blind ambition through an allegorical tale.</strong> (menggambarkan akibat kesombongan/keserakahan melalui kisah alegoris).</li>
+        <li><strong>To explore themes of sacrifice and redemption in a speculative setting.</strong> (mengeksplorasi tema pengorbanan dan penebusan dalam latar fantasi).</li>
+      </ul>
+
+      <h4>Anatomi Plot Detail &amp; Karakterisasi</h4>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Tahap Plot</th>
+              <th>Fungsi Naratif</th>
+              <th>Clue / Penanda</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Orientation</strong></td>
+              <td>Memperkenalkan tokoh, dunia fantasi (<em>world-building</em>), waktu, dan kondisi awal sebelum konflik.</td>
+              <td><em>Centuries ago, in the floating citadel of...</em></td>
+            </tr>
+            <tr>
+              <td><strong>Complication (Rising Action &rarr; Climax)</strong></td>
+              <td>Pemicu konflik (<em>inciting incident</em>), eskalasi rintangan, hingga <strong>Climax</strong> (titik puncak ketegangan/keputusan krusial tokoh).</td>
+              <td><em>Suddenly, Yet unbeknownst to him, At the zenith of the storm...</em></td>
+            </tr>
+            <tr>
+              <td><strong>Resolution</strong></td>
+              <td>Penyelesaian konflik (bisa <em>happy ending, tragic ending</em>, atau <em>bittersweet/open ending</em>).</td>
+              <td><em>As the curse shattered, peace returned—though at a steep price.</em></td>
+            </tr>
+            <tr>
+              <td><strong>Coda / Re-orientation</strong> (Opsional)</td>
+              <td>Refleksi akhir atau perubahan permanen pada tokoh/dunia cerita.</td>
+              <td><em>From that day forth, he understood that...</em></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="rule-note">
+        <strong>Karakterisasi Langsung vs Tidak Langsung (STEAL):</strong> Karakterisasi langsung menyebut sifat secara eksplisit (<em>"Kael was arrogant"</em>). Soal HOTS hampir selalu memakai <strong>Indirect Characterization</strong>: sifat tokoh harus disimpulkan dari <strong>S</strong>peech (ucapan), <strong>T</strong>houghts (pikiran), <strong>E</strong>ffect on others, <strong>A</strong>ctions (tindakan), dan <strong>L</strong>ooks.
+      </div>
+    </div>
+
+    <div class="blk">
+      <span class="blk-num">02</span>
+      <h3>BEDAH GRAMMAR &amp; LANGUAGE FEATURES (FOKUS JEBAKAN UJIAN)</h3>
+
+      <h4>A. Trio Past Tenses (Urutan Kejadian — Kunci Anti-Terkecoh!)</h4>
+      <ul>
+        <li><strong>Simple Past (V2):</strong> Kejadian utama yang berurutan di masa lalu. (<em>He <strong>drew</strong> the blade and <strong>stepped</strong> forward.</em>)</li>
+        <li><strong>Past Continuous (was/were + V-ing):</strong> Aksi yang <strong>sedang berlangsung</strong> saat kejadian lain memotong (<em>interrupted action</em>). (<em>While the spire <strong>was crumbling</strong>, Lyra <strong>seized</strong> the lantern.</em>)</li>
+        <li><strong>Past Perfect (had + V3):</strong> Kejadian yang <strong>SUDAH selesai lebih dulu</strong> sebelum kejadian Past lainnya! Ini paling sering jadi soal urutan kronologis.<br>
+          Contoh: <em>By the time the guards arrived (Kejadian 2), the thief <strong>had vanished</strong> (Kejadian 1).</em></li>
+      </ul>
+
+      <h4>B. Direct &amp; Indirect Speech (Reported Speech)</h4>
+      <p>Saat mengubah kutipan langsung menjadi kalimat tidak langsung dengan <em>reporting verb</em> lampau (<em>said, whispered, warned</em>), lakukan <strong>Backshift Tense</strong> + perubahan kata ganti + perubahan keterangan waktu:</p>
+      <ul>
+        <li>Simple Present &rarr; Simple Past | Present Continuous &rarr; Past Continuous</li>
+        <li>Simple Past / Present Perfect &rarr; <strong>Past Perfect (had + V3)</strong> | <em>will &rarr; would, can &rarr; could, must &rarr; had to</em></li>
+        <li>Keterangan waktu: <em>now &rarr; then, today &rarr; that day, yesterday &rarr; the day before, tomorrow &rarr; the following day, here &rarr; there.</em></li>
+        <li><strong>Kalimat Tanya (Reported Question):</strong> Hapus tanda tanya, balik urutan menjadi <strong>S + V</strong> (tanpa <em>do/does/did</em>). Contoh: <em>"Where did you hide the key?"</em> &rarr; <em>He asked where I <strong>had hidden</strong> the key.</em></li>
+      </ul>
+
+      <h4>Jebakan Grammar Maut (Unit 3)</h4>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Pasangan Jebakan</th>
+              <th>Bentuk SALAH</th>
+              <th>Bentuk BENAR &amp; Logika</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Past Perfect vs Simple Past</strong></td>
+              <td><span class="tag-bad">SALAH</span> <em>After she broke the seal, she realized she forgot the spell.</em></td>
+              <td><span class="tag-ok">BENAR</span> <em>...she realized she <strong>had forgotten</strong> the spell.</em> (Lupa terjadi sebelum sadar).</td>
+            </tr>
+            <tr>
+              <td><strong>Reported Question</strong></td>
+              <td><span class="tag-bad">SALAH</span> <em>The sage asked why did he betray the guild.</em></td>
+              <td><span class="tag-ok">BENAR</span> <em>The sage asked why he <strong>had betrayed</strong> the guild.</em> (Urutan S+V, tanpa <em>did</em>).</td>
+            </tr>
+            <tr>
+              <td><strong>Say vs Tell</strong></td>
+              <td><span class="tag-bad">SALAH</span> <em>She said me that the portal was closing.</em></td>
+              <td><span class="tag-ok">BENAR</span> <em>She <strong>told me</strong> that...</em> atau <em>She <strong>said to me</strong> that...</em> (<em>Tell</em> wajib objek langsung).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="blk">
+      <span class="blk-num">03</span>
+      <h3>X-RAY TEKS CONTOH (LEVEL UJIAN SULIT + BEDAH KALIMAT)</h3>
+      <div class="xray-legend">
+        <strong>Legenda Highlight X-Ray:</strong>
+        <span><i class="swatch" style="background:var(--m-str)"></i> Climax &amp; Moral Turn</span>
+        <span><i class="swatch" style="background:var(--m-grm)"></i> Past Perfect &amp; Past Continuous (Urutan Waktu)</span>
+        <span><i class="swatch" style="background:var(--m-ref)"></i> Karakterisasi Tidak Langsung (STEAL)</span>
+      </div>
+
+      <article class="passage">
+        <h4>The Cartographer of Stolen Stars</h4>
+        <p><span class="p-tag">[P1 — Orientation]</span>In the obsidian kingdom of Noctis, where sunlight <mark class="m-grm">had vanished</mark> three centuries earlier, starlight was the sole currency of survival. Aurelius, the royal cartographer, possessed an uncanny gift: by sketching constellations onto silver parchment, he could trap their radiance to illuminate the capital's freezing streets. Yet <mark class="m-ref">decades of royal praise <mark class="m-grm">had quietly corroded</mark> his humility</mark>. Convinced that the heavens existed merely to serve his brilliance, he vowed to chart the Sovereign Star—a celestial body the ancient elders <mark class="m-grm">had strictly forbidden</mark> anyone to bind.</p>
+        <p><span class="p-tag">[P2 — Complication &amp; Rising Action]</span>One frostbitten midnight, <mark class="m-grm">while the observatory bells were tolling twelve, Aurelius ascended</mark> the shattered spire alone. His apprentice, Mira, <mark class="m-grm">had pleaded</mark> with him hours earlier, warning that tampering with the Sovereign Star would unravel the sky's delicate equilibrium. <mark class="m-ref">"The elders are paralyzed by superstition," Aurelius <mark class="m-grm">had scoffed</mark>, brushing past her without a backward glance.</mark> With trembling yet determined fingers, he etched the star's coordinates onto his finest scroll. Instantly, a blinding sapphire beam plummeted from the heavens, locking itself into the parchment.</p>
+        <p><span class="p-tag">[P3 — Climax]</span>Triumph quickly curdled into horror. As the Sovereign Star surrendered its fire to the scroll, every lesser constellation across the firmament began to flicker and die, having lost their gravitational anchor. Down in the valley, the city's lanterns extinguished one by one, plunging Noctis into suffocating darkness. <mark class="m-str">Aurelius clutched the searing parchment; if he released the star, his life's masterpiece—and his unmatched prestige—would dissolve into ash. Yet if he kept it, the kingdom would freeze before dawn.</mark></p>
+        <p><span class="p-tag">[P4 — Resolution &amp; Coda]</span>With tears freezing on his cheeks, Aurelius tore the silver scroll in two. A violent gale erupted, lifting the sapphire light back into the void. Slowly, the lesser constellations reignited, casting a gentle glow over the waking city. When Mira reached the summit, she found the once-proud master kneeling amid charred fragments, <mark class="m-ref">his hands permanently scarred by starfire</mark>. <mark class="m-str">He never drew another map for glory; instead, he spent his remaining years teaching young apprentices that true mastery lies not in conquering nature, but in respecting its boundaries.</mark></p>
+      </article>
+
+      <h4>Bedah X-Ray Teks</h4>
+      <ul>
+        <li><strong>Urutan Kronologis (Past Perfect Trap):</strong> (1) Cahaya matahari hilang 3 abad lalu (<em>had vanished</em>) &rarr; (2) Tetua melarang (<em>had forbidden</em>) &rarr; (3) Mira memohon (<em>had pleaded</em>) &amp; Aurelius mengejek (<em>had scoffed</em>) &rarr; (4) Aurelius naik ke menara saat lonceng berbunyi (<em>was tolling / ascended</em>) &rarr; (5) Ia merobek gulungan (<em>tore</em>).</li>
+        <li><strong>Jenis Kata Kerja:</strong> Action (<em>ascended, etched, tore</em>), Saying (<em>pleaded, scoffed</em>), Thinking/Feeling (<em>convinced, triumph curdled into horror</em>).</li>
+        <li><strong>Implicit Moral Value:</strong> Kesombongan intelektual (<em>hubris</em>) yang melampaui batas alam akan membawa kehancuran; kebijaksanaan sejati adalah menahan diri dan mengutamakan keselamatan bersama di atas ego.</li>
+      </ul>
+    </div>
+
+    <div class="blk">
+      <span class="blk-num">04</span>
+      <h3>RADAR SOAL HOTS READING COMPREHENSION (TACTICAL GUIDE)</h3>
+      <ol>
+        <li><strong>Mencari Implicit Moral Value:</strong> Lihat <strong>perubahan sikap tokoh utama</strong> dari awal ke akhir (<em>Character Arc</em>). Aurelius berubah dari <em>arrogant/obsessed with prestige</em> menjadi <em>humble/respecting boundaries</em>. Maka amanatnya pasti tentang kerendahan hati dan batas ambisi.</li>
+        <li><strong>Kronologi Kejadian (Which event happened FIRST?):</strong> Jangan tertipu urutan paragraf! Cari kata kerja <strong>had + V3</strong> (Past Perfect). Meski <em>"Mira had pleaded"</em> ditulis di kalimat kedua P2, kejadian itu berlangsung <strong>sebelum</strong> Aurelius naik menara di kalimat pertama P2.</li>
+        <li><strong>Indirect Characterization:</strong> Jika ditanya sifat Aurelius di P2, kutipan <em>"The elders are paralyzed by superstition"</em> + <em>brushing past her</em> membuktikan ia <strong>dismissive, arrogant, dan reckless</strong>.</li>
+      </ol>
+    </div>
+
+    <div class="blk">
+      <span class="blk-num">05</span>
+      <h3>BANK KOSAKATA &amp; SINONIM HOTS UNIT 3</h3>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Kata di Teks</th>
+              <th>Sinonim / Parafrasa Soal</th>
+              <th>Arti Kontekstual</th>
+              <th>Contoh Pemakaian</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Uncanny</strong></td><td>Extraordinary / eerie / remarkable</td><td>Luar biasa / tak lazim</td><td><em>She had an uncanny ability to read runes.</em></td></tr>
+            <tr><td><strong>Corroded</strong></td><td>Eroded / gradually destroyed</td><td>Mengikis perlahan</td><td><em>Fame corroded his once-noble intentions.</em></td></tr>
+            <tr><td><strong>Tampering</strong></td><td>Interfering / meddling</td><td>Mengutak-atik secara sembrono</td><td><em>Tampering with ancient seals invites disaster.</em></td></tr>
+            <tr><td><strong>Unravel</strong></td><td>Collapse / fall apart / undo</td><td>Mengurai / meruntuhkan</td><td><em>One lie caused the entire alliance to unravel.</em></td></tr>
+            <tr><td><strong>Equilibrium</strong></td><td>Balance / stability</td><td>Keseimbangan</td><td><em>Magic must preserve cosmic equilibrium.</em></td></tr>
+            <tr><td><strong>Scoffed</strong></td><td>Mocked / dismissed scornfully</td><td>Mengejek / mencemooh</td><td><em>The king scoffed at the prophet's warning.</em></td></tr>
+            <tr><td><strong>Plummeted</strong></td><td>Dropped sharply / plunged</td><td>Jatuh menukik tajam</td><td><em>The meteor plummeted into the abyss.</em></td></tr>
+            <tr><td><strong>Curdled</strong></td><td>Turned sour / soured</td><td>Berubah menjadi pahit/mengerikan</td><td><em>His joy curdled into dread.</em></td></tr>
+            <tr><td><strong>Firmament</strong></td><td>Sky / heavens</td><td>Cakrawala / langit</td><td><em>Stars vanished from the midnight firmament.</em></td></tr>
+            <tr><td><strong>Suffocating</strong></td><td>Stifling / oppressive</td><td>Mencekik / menyesakkan</td><td><em>A suffocating silence filled the throne room.</em></td></tr>
+            <tr><td><strong>Searing</strong></td><td>Scorching / burning intensely</td><td>Membakar / sangat panas</td><td><em>He dropped the searing amulet.</em></td></tr>
+            <tr><td><strong>Prestige</strong></td><td>Status / renown / glory</td><td>Gengsi / kehormatan</td><td><em>He valued prestige over human lives.</em></td></tr>
+            <tr><td><strong>Charred</strong></td><td>Burned / blackened</td><td>Hangus terbakar</td><td><em>Only charred pages remained of the spellbook.</em></td></tr>
+            <tr><td><strong>Hubris</strong></td><td>Excessive pride / arrogance</td><td>Kesombongan fatal</td><td><em>The hero's downfall was driven by hubris.</em></td></tr>
+            <tr><td><strong>Redemption</strong></td><td>Atonement / saving oneself</td><td>Penebusan dosa/kesalahan</td><td><em>Sacrificing the scroll was his path to redemption.</em></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="blk">
+      <span class="blk-num">06</span>
+      <h3>DAFTAR JEBAKAN PENGECOH (DISTRACTOR RADAR)</h3>
+      <ol>
+        <li><strong>Salah Tebak Urutan Waktu:</strong> Menganggap kalimat yang muncul lebih dulu di paragraf pasti terjadi lebih dulu secara kronologis (mengabaikan Past Perfect <em>had + V3</em>).</li>
+        <li><strong>Amanat Terlalu Harfiah (Too Literal):</strong> Memilih <em>"Never draw maps of stars at midnight"</em> sebagai moral value. Amanat HOTS selalu bersifat universal (tentang ambisi, kesombongan, tanggung jawab).</li>
+        <li><strong>Mengabaikan Resolusi Akhir:</strong> Menilai sifat akhir tokoh berdasarkan paragraf awal (menganggap Aurelius tetap sombong sampai akhir, padahal ia bertobat di P4).</li>
+        <li><strong>Jebakan Reported Speech:</strong> Lupa mengubah <em>tense</em> atau tetap memakai tanda tanya/auxiliary <em>did</em> pada kalimat tidak langsung.</li>
+      </ol>
+    </div>
+
+    <div class="blk">
+      <span class="blk-num">07</span>
+      <h3>5 SOAL LATIHAN "BOSS LEVEL" (HOTS + MCMA) &amp; BEDAH ELIMINASI</h3>
+
+      <div class="q-item">
+        <div class="q-meta"><span class="q-badge mcma">[MCMA - Pilih Lebih Dari 1]</span><span class="q-badge">Pilih SEMUA pernyataan yang tepat</span></div>
+        <div class="q-stem">1. Which statements accurately describe the events and character development in the story?</div>
+        <ul class="q-opts">
+          <li><strong>A.</strong> Mira warned Aurelius about the danger of the Sovereign Star before he climbed the shattered spire.</li>
+          <li><strong>B.</strong> Binding the Sovereign Star unintentionally extinguished the other constellations by removing their anchor.</li>
+          <li><strong>C.</strong> Aurelius destroyed his scroll primarily because Mira threatened to report him to the king.</li>
+          <li><strong>D.</strong> The physical scars on Aurelius's hands symbolize the lasting price of his arrogance and his eventual humbling.</li>
+          <li><strong>E.</strong> Noctis regained permanent sunlight after Aurelius tore the silver parchment.</li>
+        </ul>
+        <details class="q-key">
+          <summary>Lihat Kunci &amp; Bedah Eliminasi</summary>
+          <div class="q-key-body">
+            <p><strong>Kunci: A, B, D</strong></p>
+            <ul>
+              <li><strong>A (BENAR):</strong> P2 <em>"had pleaded with him hours earlier"</em> (Past Perfect = terjadi lebih dulu).</li>
+              <li><strong>B (BENAR):</strong> P3 <em>"having lost their gravitational anchor."</em></li>
+              <li><strong>C (SALAH — Contradictory):</strong> Ia merobek gulungan demi menyelamatkan kerajaan dari beku, bukan karena ancaman Mira.</li>
+              <li><strong>D (BENAR):</strong> P4 menghubungkan luka bakar itu dengan transformasi dirinya menjadi guru yang rendah hati.</li>
+              <li><strong>E (SALAH — Contradictory):</strong> Yang kembali menyala adalah <em>lesser constellations</em>, bukan matahari.</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+
+      <div class="q-item">
+        <div class="q-meta"><span class="q-badge">[PG Biasa]</span><span class="q-badge">Implicit Moral Value</span></div>
+        <div class="q-stem">2. Which proverb best encapsulates the central theme of the narrative?</div>
+        <ul class="q-opts">
+          <li><strong>A.</strong> Fortune favors the bold who defy outdated traditions.</li>
+          <li><strong>B.</strong> Pride comes before a fall, yet humility can mend what ambition breaks.</li>
+          <li><strong>C.</strong> Knowledge should be hoarded exclusively by royal scholars.</li>
+          <li><strong>D.</strong> A rolling stone gathers no moss.</li>
+          <li><strong>E.</strong> Silence is golden when confronting powerful rulers.</li>
+        </ul>
+        <details class="q-key">
+          <summary>Lihat Kunci &amp; Bedah Eliminasi</summary>
+          <div class="q-key-body">
+            <p><strong>Kunci: B</strong></p>
+            <ul>
+              <li><strong>B (BENAR):</strong> Mencerminkan <em>hubris</em> Aurelius (P1–P3) dan penebusan lewat kerendahan hati (P4).</li>
+              <li><strong>A (SALAH — Contradictory):</strong> Menentang tradisi justru membawa bencana.</li>
+              <li><strong>C, D, E (SALAH — Out of Context).</strong></li>
+            </ul>
+          </div>
+        </details>
+      </div>
+
+      <div class="q-item">
+        <div class="q-meta"><span class="q-badge">[PG Biasa]</span><span class="q-badge">Climax &amp; Plot Structure</span></div>
+        <div class="q-stem">3. Which moment represents the true climax of the story?</div>
+        <ul class="q-opts">
+          <li><strong>A.</strong> Aurelius receiving royal praise for illuminating the streets.</li>
+          <li><strong>B.</strong> Mira pleading with Aurelius hours before midnight.</li>
+          <li><strong>C.</strong> Aurelius facing the agonizing dilemma between preserving his masterpiece and saving the freezing kingdom.</li>
+          <li><strong>D.</strong> Sunlight vanishing from Noctis three centuries earlier.</li>
+          <li><strong>E.</strong> Aurelius teaching young apprentices in his later years.</li>
+        </ul>
+        <details class="q-key">
+          <summary>Lihat Kunci &amp; Bedah Eliminasi</summary>
+          <div class="q-key-body">
+            <p><strong>Kunci: C</strong></p>
+            <ul>
+              <li><strong>C (BENAR):</strong> Climax = puncak ketegangan sekaligus titik balik keputusan kritis tokoh (P3).</li>
+              <li><strong>A &amp; D:</strong> Orientation. <strong>B:</strong> Rising Action. <strong>E:</strong> Coda.</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+
+      <div class="q-item">
+        <div class="q-meta"><span class="q-badge">[PG Biasa]</span><span class="q-badge">Vocab-in-Context</span></div>
+        <div class="q-stem">4. In Paragraph 2, the word <em>"scoffed"</em> reveals that Aurelius spoke in a ______ manner, and <em>"unravel"</em> is closest in meaning to ______.</div>
+        <ul class="q-opts">
+          <li><strong>A.</strong> reverent — strengthen</li>
+          <li><strong>B.</strong> mocking — collapse</li>
+          <li><strong>C.</strong> hesitant — illuminate</li>
+          <li><strong>D.</strong> apologetic — preserve</li>
+          <li><strong>E.</strong> sympathetic — entangle</li>
+        </ul>
+        <details class="q-key">
+          <summary>Lihat Kunci &amp; Bedah Eliminasi</summary>
+          <div class="q-key-body">
+            <p><strong>Kunci: B</strong></p>
+            <ul>
+              <li><strong>B (BENAR):</strong> <em>Scoffed</em> = mencemooh/mengejek (<em>mocking</em>); <em>unravel</em> = meruntuhkan keseimbangan (<em>collapse</em>).</li>
+              <li><strong>A, C, D, E (SALAH — Vocab Trap).</strong></li>
+            </ul>
+          </div>
+        </details>
+      </div>
+
+      <div class="q-item">
+        <div class="q-meta"><span class="q-badge">[PG Biasa]</span><span class="q-badge">Grammar-in-Context: Direct–Indirect Speech</span></div>
+        <div class="q-stem">5. Which option correctly transforms Mira's direct question: <em>Mira asked Aurelius, "Why did you ignore the elders' warning yesterday?"</em></div>
+        <ul class="q-opts">
+          <li><strong>A.</strong> Mira asked Aurelius why did he ignore the elders' warning the day before.</li>
+          <li><strong>B.</strong> Mira asked Aurelius why he ignored the elders' warning yesterday.</li>
+          <li><strong>C.</strong> Mira asked Aurelius why he had ignored the elders' warning the day before.</li>
+          <li><strong>D.</strong> Mira told Aurelius why had he ignored the elders' warning the previous day.</li>
+          <li><strong>E.</strong> Mira asked Aurelius that why he had ignored the elders' warning yesterday.</li>
+        </ul>
+        <details class="q-key">
+          <summary>Lihat Kunci &amp; Bedah Eliminasi</summary>
+          <div class="q-key-body">
+            <p><strong>Kunci: C</strong></p>
+            <ul>
+              <li><strong>C (BENAR):</strong> Simple Past (<em>did ignore</em>) mundur ke Past Perfect (<em>had ignored</em>), urutan S+V tanpa <em>did</em>, dan <em>yesterday</em> berubah menjadi <em>the day before</em>.</li>
+              <li><strong>A &amp; D (SALAH):</strong> Urutan tanya salah. <strong>B (SALAH):</strong> Tidak ada backshift &amp; <em>yesterday</em> belum diubah. <strong>E (SALAH):</strong> Redundan (<em>that why</em>).</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== UNIT 4 ==================== -->
+  <section class="unit-sec" id="u4">
+    <div class="unit-head">
+      <div>
+        <span class="kicker">UNIT 4 &middot; ANALYTICAL EXPOSITION TEXT (ARGUMENTATIVE LOGIC &amp; CAUSALITY)</span>
+        <h2>UNIT 4: Analytical Exposition Text</h2>
+        <p class="unit-focus">Fokus: Thesis–Arguments–Reiteration, Internal &amp; Causal Conjunctions (because vs because of, although vs despite), Relational &amp; Mental Verbs, Passive Voice</p>
+      </div>
+      <label class="done-check"><input type="checkbox" data-done="u4"> Sudah Paham</label>
+    </div>
+
+    <div class="blk">
+      <span class="blk-num">01</span>
+      <h3>BEDAH KONSEP &amp; ANATOMI STRUKTUR (ANTI-TERTUKAR)</h3>
+      <p><strong>Analytical Exposition Text</strong> bertujuan <strong>meyakinkan pembaca bahwa suatu isu/fenomena itu BENAR, PENTING, atau MASUK AKAL secara logis</strong>—BUKAN menyuruh pembaca melakukan tindakan tertentu. Fokusnya adalah <strong>pembuktian kebenaran argumen (What IS the case)</strong>, bukan seruan aksi (What SHOULD be done).</p>
+
+      <h4>Variasi Tujuan Komunikatif (Social Function) di Soal Sulit</h4>
+      <ul>
+        <li><strong>To convince readers that [issue] is a critical matter worthy of attention.</strong></li>
+        <li><strong>To substantiate the claim that...</strong> (membuktikan/menguatkan klaim bahwa...).</li>
+        <li><strong>To present logical arguments demonstrating why [phenomenon] occurs / matters.</strong></li>
+        <li><strong>To analyze the underlying factors behind...</strong></li>
+      </ul>
+
+      <h4>Anatomi Struktur &amp; Kalimat Pemicu (Clue)</h4>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Struktur</th>
+              <th>Fungsi Spesifik</th>
+              <th>Clue Anti-Tertukar</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Thesis</strong> (Paragraf 1)</td>
+              <td>Memperkenalkan topik dan menyatakan <strong>posisi/pendirian penulis (Writer's Stance)</strong> secara tegas.</td>
+              <td><em>It is undeniable that..., There is compelling evidence that..., This essay contends that...</em></td>
+            </tr>
+            <tr>
+              <td><strong>Arguments</strong> (Paragraf 2–3)</td>
+              <td>Setiap paragraf berisi <strong>1 poin argumen utama + elaborasi/bukti empiris</strong> untuk menopang Thesis.</td>
+              <td><em>First and foremost, Furthermore, Equally significant, Consequently...</em></td>
+            </tr>
+            <tr>
+              <td><strong>Reiteration</strong> (Paragraf Akhir)</td>
+              <td><strong>Menegaskan ulang (merangkum) Thesis</strong> dengan kalimat berbeda. <strong>TIDAK ADA saran/perintah aksi!</strong></td>
+              <td><em>In conclusion, it is evident that..., Therefore, [X] undeniably remains a pivotal factor...</em></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="blk">
+      <span class="blk-num">02</span>
+      <h3>BEDAH GRAMMAR &amp; LANGUAGE FEATURES (FOKUS JEBAKAN UJIAN)</h3>
+
+      <h4>A. Conjunctions (Internal &amp; Causal — Tambang Emas Soal Grammar!)</h4>
+      <ul>
+        <li><strong>Internal Conjunctions (Penghubung antar-argumen):</strong> <em>Firstly, Secondly, Moreover, In addition, Conversely, Ultimately.</em></li>
+        <li><strong>Causal Conjunctions (Sebab-Akibat):</strong>
+          <ul>
+            <li>Diikuti <strong>Klausa (S + V)</strong>: <em>because, since, as, for, so that.</em></li>
+            <li>Diikuti <strong>Noun Phrase / V-ing</strong>: <em>because of, due to, owing to, as a result of.</em></li>
+            <li>Penghubung antarkalimat (diikuti koma): <em>Therefore, Consequently, Thus, Hence, Accordingly.</em></li>
+          </ul>
+        </li>
+        <li><strong>Contrast Conjunctions (Pertentangan):</strong>
+          <ul>
+            <li>Diikuti <strong>Klausa (S + V)</strong>: <em>although, even though, though, whereas, while.</em></li>
+            <li>Diikuti <strong>Noun Phrase / V-ing</strong>: <em>despite, in spite of.</em></li>
+            <li>Antarkalimat: <em>However, Nevertheless, Nonetheless, Conversely.</em></li>
+          </ul>
+        </li>
+      </ul>
+
+      <h4>B. Relational Verbs, Mental Verbs &amp; Passive Voice</h4>
+      <ul>
+        <li><strong>Relational Verbs:</strong> <em>is, constitutes, represents, remains, stems from, leads to.</em></li>
+        <li><strong>Mental Verbs:</strong> <em>believe, contend, argue, perceive, acknowledge, assume.</em></li>
+        <li><strong>Passive Voice (be + V3):</strong> Sangat dominan di Analytical Exposition untuk menciptakan nada <strong>objektif dan akademis</strong> (memfokuskan pada isu, bukan pelaku). Contoh: <em>Urban heat islands <strong>are exacerbated</strong> by asphalt expansion.</em></li>
+      </ul>
+
+      <h4>Jebakan Grammar Maut (Unit 4)</h4>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Pasangan Jebakan</th>
+              <th>Bentuk SALAH</th>
+              <th>Bentuk BENAR &amp; Logika</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Because vs Because of / Due to</strong></td>
+              <td><span class="tag-bad">SALAH</span> <em>Public transit fails because of funding is scarce.</em></td>
+              <td><span class="tag-ok">BENAR</span> <em>...<strong>because</strong> funding is scarce</em> (S+V) / <em>...<strong>because of</strong> scarce funding</em> (NP).</td>
+            </tr>
+            <tr>
+              <td><strong>Although vs Despite</strong></td>
+              <td><span class="tag-bad">SALAH</span> <em>Despite the policy is costly, it works.</em><br><span class="tag-bad">SALAH</span> <em>Despite of the high cost...</em></td>
+              <td><span class="tag-ok">BENAR</span> <em><strong>Although</strong> the policy is costly...</em><br><span class="tag-ok">BENAR</span> <em><strong>Despite</strong> the high cost...</em> (Haram pakai <em>Despite of!</em>).</td>
+            </tr>
+            <tr>
+              <td><strong>Therefore vs However</strong></td>
+              <td><span class="tag-bad">SALAH</span> <em>Emissions rose; however, temperatures surged.</em></td>
+              <td><span class="tag-ok">BENAR</span> <em>Emissions rose; <strong>therefore</strong>, temperatures surged.</em> (Sebab-akibat, bukan kontras).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="blk">
+      <span class="blk-num">03</span>
+      <h3>X-RAY TEKS CONTOH (LEVEL UJIAN SULIT + BEDAH KALIMAT)</h3>
+      <div class="xray-legend">
+        <strong>Legenda Highlight X-Ray:</strong>
+        <span><i class="swatch" style="background:var(--m-str)"></i> Thesis &amp; Reiteration (Tanpa Saran Aksi!)</span>
+        <span><i class="swatch" style="background:var(--m-grm)"></i> Causal/Contrast Conjunctions &amp; Passive Voice</span>
+        <span><i class="swatch" style="background:var(--m-ref)"></i> Counter-Argument &amp; Refutation</span>
+      </div>
+
+      <article class="passage">
+        <h4>Why Bilingual Education Enhances Cognitive Resilience</h4>
+        <p><span class="p-tag">[P1 — Thesis]</span>In an increasingly interconnected world, bilingual education <mark class="m-grm">is frequently praised</mark> solely for its economic utility in global labor markets. <mark class="m-str">However, neuroscientific research demonstrates that its most profound value lies elsewhere: learning through two languages fundamentally strengthens executive cognitive resilience across an individual's lifespan.</mark></p>
+        <p><span class="p-tag">[P2 — Argument 1]</span><mark class="m-grm">First and foremost</mark>, navigating two linguistic systems continuously exercises the brain's prefrontal cortex. <mark class="m-grm">Because bilingual speakers must constantly inhibit</mark> one language while activating another, their neural pathways for selective attention and task-switching become markedly more efficient. <mark class="m-grm">Consequently</mark>, studies consistently show that bilingual adolescents outperform monolingual peers on complex problem-solving tasks that require filtering out distracting information—even when those tasks are entirely non-verbal.</p>
+        <p><span class="p-tag">[P3 — Argument 2]</span><mark class="m-grm">Furthermore</mark>, bilingualism fosters heightened metalinguistic awareness and cultural empathy. <mark class="m-grm">Although mastering dual grammars initially demands</mark> greater effort, students who analyze how different languages encode meaning develop superior abstract reasoning. <mark class="m-grm">Despite</mark> <mark class="m-ref">the persistent myth that early bilingualism causes linguistic confusion, longitudinal data confirm that any temporary vocabulary lag <mark class="m-grm">is swiftly overtaken</mark> by richer conceptual flexibility.</mark></p>
+        <p><span class="p-tag">[P4 — Reiteration]</span>Ultimately, the advantages of bilingual education extend far beyond mere career competitiveness. <mark class="m-grm">Owing to its measurable impact</mark> on attentional control, abstract reasoning, and neural adaptability, <mark class="m-str">bilingual instruction undeniably constitutes one of the most potent investments in human cognitive development.</mark></p>
+      </article>
+
+      <h4>Bedah X-Ray Teks</h4>
+      <ul>
+        <li><strong>Kenapa 100% Analytical (Bukan Hortatory)?</strong> Lihat P4 (Reiteration): Penulis <strong>hanya menegaskan ulang Thesis</strong> (<em>"bilingual instruction undeniably constitutes one of the most potent investments..."</em>). Tidak ada kalimat perintah/saran seperti <em>"Schools must implement..."</em> atau <em>"Parents should enroll..."</em>.</li>
+        <li><strong>Sorotan Conjunction &amp; Passive:</strong> <em>Because + S+V</em> (P2), <em>Although + S+V</em> (P3), <em>Despite + Noun Phrase</em> (P3), <em>Owing to + Noun Phrase</em> (P4). Passive Voice: <em>is frequently praised</em> (P1), <em>is swiftly overtaken</em> (P3).</li>
+      </ul>
+    </div>
+
+    <div class="blk">
+      <span class="blk-num">04</span>
+      <h3>RADAR SOAL HOTS READING COMPREHENSION (TACTICAL GUIDE)</h3>
+      <ol>
+        <li><strong>Mencari Thesis Statement:</strong> Jangan terkecoh kalimat pertama P1! Kalimat pertama sering berupa <em>background / counter-view</em> (<em>"is frequently praised solely for..."</em>). Thesis sebenarnya muncul setelah kata <strong>However</strong>.</li>
+        <li><strong>Counter-Argument &amp; Refutation:</strong> Di P3, penulis menyebut <em>"the persistent myth that early bilingualism causes linguistic confusion"</em> lalu membantahnya dengan <em>longitudinal data</em>. Soal sering bertanya: <em>"Why does the author mention the myth of linguistic confusion?"</em> &rarr; Jawabannya: <strong>To refute a common misconception and strengthen the main argument.</strong></li>
+        <li><strong>Author's Tone:</strong> Menggunakan bukti riset (<em>neuroscientific research, longitudinal data</em>) &rarr; Tone <strong>Objective, Analytical, &amp; Persuasive</strong>.</li>
+      </ol>
+    </div>
+
+    <div class="blk">
+      <span class="blk-num">05</span>
+      <h3>BANK KOSAKATA &amp; SINONIM HOTS UNIT 4</h3>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Kata di Teks</th>
+              <th>Sinonim / Parafrasa Soal</th>
+              <th>Arti Kontekstual</th>
+              <th>Contoh Pemakaian</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Utility</strong></td><td>Practical value / usefulness</td><td>Kegunaan praktis</td><td><em>Education has value beyond economic utility.</em></td></tr>
+            <tr><td><strong>Profound</strong></td><td>Deep / far-reaching / significant</td><td>Mendalam / signifikan</td><td><em>Reading exerts a profound effect on empathy.</em></td></tr>
+            <tr><td><strong>Inhibit</strong></td><td>Suppress / restrain / hold back</td><td>Menahan / menghambat</td><td><em>The brain must inhibit irrelevant stimuli.</em></td></tr>
+            <tr><td><strong>Markedly</strong></td><td>Significantly / noticeably</td><td>Secara mencolok</td><td><em>Scores improved markedly after the intervention.</em></td></tr>
+            <tr><td><strong>Outperform</strong></td><td>Surpass / exceed</td><td>Mengungguli</td><td><em>Bilinguals often outperform peers in logic tests.</em></td></tr>
+            <tr><td><strong>Fosters</strong></td><td>Cultivates / promotes / nurtures</td><td>Menumbuhkan / mendorong</td><td><em>Debate fosters critical inquiry.</em></td></tr>
+            <tr><td><strong>Persistent</strong></td><td>Enduring / stubbornly held</td><td>Terus bertahan / membandel</td><td><em>A persistent misconception about screen time.</em></td></tr>
+            <tr><td><strong>Longitudinal</strong></td><td>Long-term / multi-year</td><td>Jangka panjang (riset)</td><td><em>Longitudinal studies track subjects over decades.</em></td></tr>
+            <tr><td><strong>Lag</strong></td><td>Delay / temporary gap</td><td>Keterlambatan sementara</td><td><em>Initial vocabulary lag disappears by age eight.</em></td></tr>
+            <tr><td><strong>Potent</strong></td><td>Powerful / highly effective</td><td>Sangat ampuh / kuat</td><td><em>Literacy is a potent driver of mobility.</em></td></tr>
+            <tr><td><strong>Constitutes</strong></td><td>Represents / amounts to</td><td>Merupakan / membentuk</td><td><em>This finding constitutes strong evidence.</em></td></tr>
+            <tr><td><strong>Substantiate</strong></td><td>Validate / prove / support</td><td>Membuktikan dengan data</td><td><em>Statistics substantiate the author's claim.</em></td></tr>
+            <tr><td><strong>Contend</strong></td><td>Argue / assert / maintain</td><td>Berpendapat / menegaskan</td><td><em>Economists contend that subsidies distort prices.</em></td></tr>
+            <tr><td><strong>Undeniably</strong></td><td>Indisputably / unquestionably</td><td>Tak dapat disangkal</td><td><em>Sleep is undeniably vital for memory.</em></td></tr>
+            <tr><td><strong>Refute</strong></td><td>Disprove / debunk / counter</td><td>Membantah dengan bukti</td><td><em>The data refute the assumption of confusion.</em></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="blk">
+      <span class="blk-num">06</span>
+      <h3>DAFTAR JEBAKAN PENGECOH (DISTRACTOR RADAR)</h3>
+      <ol>
+        <li><strong>Jebakan "Analytical vs Hortatory":</strong> Opsi tujuan teks yang memakai <em>"to urge schools to mandate bilingualism"</em> SALAH jika teks tidak punya paragraf Recommendation. Analytical hanya meyakinkan (<em>to convince / to demonstrate</em>).</li>
+        <li><strong>Mengira Counter-Argument sebagai Pendapat Penulis:</strong> Siswa sering mengira penulis setuju bahwa <em>"bilingualism causes confusion"</em> karena frasa itu muncul di P3, padahal penulis justru menyebutnya <em>myth</em>!</li>
+        <li><strong>Jebakan "Solely":</strong> Penulis tidak menolak manfaat ekonomi pendidikan bilingual; penulis hanya menolak anggapan bahwa itu <em>satu-satunya (solely)</em> manfaat.</li>
+        <li><strong>Grammar Trap (Despite of / Because of + Clause):</strong> Pengecoh klasik di soal <em>sentence completion</em>.</li>
+      </ol>
+    </div>
+
+    <div class="blk">
+      <span class="blk-num">07</span>
+      <h3>5 SOAL LATIHAN "BOSS LEVEL" (HOTS + MCMA) &amp; BEDAH ELIMINASI</h3>
+
+      <div class="q-item">
+        <div class="q-meta"><span class="q-badge mcma">[MCMA - Pilih Lebih Dari 1]</span><span class="q-badge">Pilih SEMUA pernyataan yang tepat</span></div>
+        <div class="q-stem">1. Based on the passage, which claims are supported by the author?</div>
+        <ul class="q-opts">
+          <li><strong>A.</strong> Bilingualism improves selective attention even on tasks that do not involve language.</li>
+          <li><strong>B.</strong> Economic benefits are completely nonexistent in bilingual education.</li>
+          <li><strong>C.</strong> Long-term studies debunk the belief that early bilingualism causes permanent linguistic confusion.</li>
+          <li><strong>D.</strong> The final paragraph urges ministries of education to ban monolingual curricula immediately.</li>
+          <li><strong>E.</strong> Switching between two languages trains the prefrontal cortex in task management.</li>
+        </ul>
+        <details class="q-key">
+          <summary>Lihat Kunci &amp; Bedah Eliminasi</summary>
+          <div class="q-key-body">
+            <p><strong>Kunci: A, C, E</strong></p>
+            <ul>
+              <li><strong>A (BENAR):</strong> P2 <em>"even when those tasks are entirely non-verbal."</em></li>
+              <li><strong>B (SALAH — Too Extreme):</strong> Penulis tidak bilang manfaat ekonomi tidak ada, hanya bukan satu-satunya.</li>
+              <li><strong>C (BENAR):</strong> P3 <em>"Despite the persistent myth... longitudinal data confirm..."</em></li>
+              <li><strong>D (SALAH — Hortatory Trap):</strong> P4 adalah Reiteration, bukan Recommendation.</li>
+              <li><strong>E (BENAR):</strong> P2 <em>"exercises the brain's prefrontal cortex... task-switching."</em></li>
+            </ul>
+          </div>
+        </details>
+      </div>
+
+      <div class="q-item">
+        <div class="q-meta"><span class="q-badge">[PG Biasa]</span><span class="q-badge">Purpose &amp; Structure</span></div>
+        <div class="q-stem">2. What is the primary communicative purpose of the passage?</div>
+        <ul class="q-opts">
+          <li><strong>A.</strong> To instruct parents step-by-step on how to raise bilingual toddlers.</li>
+          <li><strong>B.</strong> To persuade readers that bilingual education offers profound cognitive advantages beyond career utility.</li>
+          <li><strong>C.</strong> To recommend strict legislation requiring all students to study three foreign languages.</li>
+          <li><strong>D.</strong> To recount the history of neuroscientific laboratories in Europe.</li>
+          <li><strong>E.</strong> To compare the economic salaries of bilingual and monolingual graduates.</li>
+        </ul>
+        <details class="q-key">
+          <summary>Lihat Kunci &amp; Bedah Eliminasi</summary>
+          <div class="q-key-body">
+            <p><strong>Kunci: B</strong></p>
+            <ul>
+              <li><strong>B (BENAR):</strong> Sesuai tujuan Analytical Exposition + Thesis P1.</li>
+              <li><strong>A</strong> (Procedure), <strong>C</strong> (Hortatory), <strong>D</strong> (Recount), <strong>E</strong> (Too Narrow).</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+
+      <div class="q-item">
+        <div class="q-meta"><span class="q-badge">[PG Biasa]</span><span class="q-badge">Function of Specific Detail</span></div>
+        <div class="q-stem">3. Why does the author mention <em>"the persistent myth that early bilingualism causes linguistic confusion"</em> in Paragraph 3?</div>
+        <ul class="q-opts">
+          <li><strong>A.</strong> To warn parents against exposing young children to two languages.</li>
+          <li><strong>B.</strong> To prove that monolingual students possess superior abstract reasoning.</li>
+          <li><strong>C.</strong> To address and refute a common counterargument using empirical evidence.</li>
+          <li><strong>D.</strong> To admit that bilingual education fails to improve vocabulary in adulthood.</li>
+          <li><strong>E.</strong> To shift the focus from cognitive resilience to economic utility.</li>
+        </ul>
+        <details class="q-key">
+          <summary>Lihat Kunci &amp; Bedah Eliminasi</summary>
+          <div class="q-key-body">
+            <p><strong>Kunci: C</strong></p>
+            <ul>
+              <li><strong>C (BENAR):</strong> Strategi retoris klasik Analytical Exposition: mengangkat mitos untuk dibantah dengan data.</li>
+              <li><strong>A, B, D, E (SALAH — Contradictory / Out of Context).</strong></li>
+            </ul>
+          </div>
+        </details>
+      </div>
+
+      <div class="q-item">
+        <div class="q-meta"><span class="q-badge">[PG Biasa]</span><span class="q-badge">Vocab-in-Context</span></div>
+        <div class="q-stem">4. In Paragraph 2, the word <em>"inhibit"</em> is closest in meaning to ______, and in Paragraph 4, <em>"potent"</em> means ______.</div>
+        <ul class="q-opts">
+          <li><strong>A.</strong> encourage — fragile</li>
+          <li><strong>B.</strong> suppress — powerful</li>
+          <li><strong>C.</strong> translate — temporary</li>
+          <li><strong>D.</strong> forget — costly</li>
+          <li><strong>E.</strong> amplify — questionable</li>
+        </ul>
+        <details class="q-key">
+          <summary>Lihat Kunci &amp; Bedah Eliminasi</summary>
+          <div class="q-key-body">
+            <p><strong>Kunci: B</strong></p>
+            <ul>
+              <li><strong>B (BENAR):</strong> <em>Inhibit</em> = menekan/menahan satu bahasa saat memakai bahasa lain (<em>suppress</em>); <em>potent</em> = ampuh/kuat (<em>powerful</em>).</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+
+      <div class="q-item">
+        <div class="q-meta"><span class="q-badge">[PG Biasa]</span><span class="q-badge">Grammar-in-Context: Causal &amp; Contrast Conjunctions</span></div>
+        <div class="q-stem">5. Choose the grammatically CORRECT sentence.</div>
+        <ul class="q-opts">
+          <li><strong>A.</strong> Despite mastering two grammars is initially challenging, it builds cognitive flexibility.</li>
+          <li><strong>B.</strong> Bilinguals excel at task-switching because of they constantly regulate two language systems.</li>
+          <li><strong>C.</strong> Owing to its measurable impact on neural adaptability, bilingual education is widely valued.</li>
+          <li><strong>D.</strong> Although the persistent myth of confusion, longitudinal data confirm clear cognitive gains.</li>
+          <li><strong>E.</strong> The prefrontal cortex is exercised daily; however, attentional control becomes markedly sharper.</li>
+        </ul>
+        <details class="q-key">
+          <summary>Lihat Kunci &amp; Bedah Eliminasi</summary>
+          <div class="q-key-body">
+            <p><strong>Kunci: C</strong></p>
+            <ul>
+              <li><strong>C (BENAR):</strong> <em>Owing to + Noun Phrase</em> (<em>its measurable impact...</em>) + Passive Voice (<em>is widely valued</em>).</li>
+              <li><strong>A (SALAH):</strong> <em>Despite</em> tidak boleh diikuti klausa (<em>is</em>). <strong>B (SALAH):</strong> <em>Because of</em> tidak boleh diikuti klausa (<em>they regulate</em>). <strong>D (SALAH):</strong> <em>Although</em> wajib diikuti klausa, bukan NP. <strong>E (SALAH):</strong> Salah logika konektor; seharusnya <em>therefore</em> (sebab-akibat), bukan <em>however</em>.</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== UNIT 5 ==================== -->
+  <section class="unit-sec" id="u5">
+    <div class="unit-head">
+      <div>
+        <span class="kicker">UNIT 5 &middot; HORTATORY EXPOSITION TEXT (ADVOCACY &amp; CALL TO ACTION)</span>
+        <h2>UNIT 5: Hortatory Exposition Text</h2>
+        <p class="unit-focus">Fokus: Thesis–Arguments–Recommendation, Modals of Obligation/Suggestion, Evaluative Words, Subjunctive (It is essential that...), Duel Mutlak Analytical vs Hortatory</p>
+      </div>
+      <label class="done-check"><input type="checkbox" data-done="u5"> Sudah Paham</label>
+    </div>
+
+    <div class="blk">
+      <span class="blk-num">01</span>
+      <h3>BEDAH KONSEP &amp; ANATOMI STRUKTUR (ANTI-TERTUKAR)</h3>
+      <p><strong>Hortatory Exposition Text</strong> bertujuan <strong>memengaruhi/mendesak pembaca atau pembuat kebijakan agar MELAKUKAN atau TIDAK MELAKUKAN suatu tindakan konkret</strong>. Jika Analytical berhenti pada <em>"Ini penting lho!"</em>, Hortatory melangkah lebih jauh: <em>"Karena ini penting, maka KITA HARUS melakukan X!"</em></p>
+
+      <h4>Variasi Tujuan Komunikatif (Social Function) di Soal Sulit</h4>
+      <ul>
+        <li><strong>To advocate for the immediate adoption of...</strong> (mengadvokasi penerapan segera...).</li>
+        <li><strong>To urge policymakers / readers to refrain from...</strong> (mendesak pembuat kebijakan/pembaca agar menahan diri dari...).</li>
+        <li><strong>To persuade the public that concrete measures should be taken to...</strong></li>
+        <li><strong>To call for urgent reform in...</strong></li>
+      </ul>
+
+      <h4>Anatomi Struktur &amp; Pemicu Mutlak</h4>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Struktur</th>
+              <th>Fungsi Spesifik</th>
+              <th>Clue Mutlak</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Thesis</strong> (Paragraf 1)</td>
+              <td>Memperkenalkan isu mendesak dan memicu kebutuhan akan perubahan/tindakan.</td>
+              <td><em>Unchecked plastic packaging has reached a tipping point, demanding urgent intervention.</em></td>
+            </tr>
+            <tr>
+              <td><strong>Arguments</strong> (Paragraf 2–3)</td>
+              <td>Alasan logis, dampak negatif jika dibiarkan, atau manfaat jika solusi diterapkan.</td>
+              <td><em>Firstly, Moreover, Failing to act will result in...</em></td>
+            </tr>
+            <tr>
+              <td><strong>Recommendation</strong> (Paragraf Akhir)</td>
+              <td><strong>PEMBEDA MUTLAK!</strong> Berisi saran, desakan, atau solusi konkret tentang apa yang <strong>seharusnya dilakukan atau dihentikan</strong>.</td>
+              <td><em>Therefore, schools <strong>must</strong>..., It is imperative that governments <strong>enforce</strong>..., Consumers <strong>ought to</strong>...</em></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="blk">
+      <span class="blk-num">02</span>
+      <h3>BEDAH GRAMMAR &amp; LANGUAGE FEATURES (FOKUS JEBAKAN UJIAN)</h3>
+
+      <h4>A. Modals of Obligation &amp; Suggestion (Skala Kekuatan)</h4>
+      <ul>
+        <li><strong>Must / Have to:</strong> Kewajiban mutlak / mendesak (<em>Municipalities <strong>must</strong> overhaul waste sorting</em>).</li>
+        <li><strong>Should / Ought to:</strong> Saran kuat / kewajiban moral (<em>Consumers <strong>ought to</strong> boycott single-use plastics</em>).</li>
+        <li><strong>Had better (+ V1, TANPA "to"):</strong> Peringatan keras—jika tidak dilakukan, ada konsekuensi buruk (<em>Regulators <strong>had better</strong> act now before aquifers collapse</em>).</li>
+      </ul>
+
+      <h4>B. Mandative Subjunctive (Jebakan UTBK &amp; ASAS Level Tinggi!)</h4>
+      <p>Setelah kata sifat evaluatif mendesak (<em>essential, imperative, crucial, vital, urgent</em>) atau kata kerja desakan (<em>recommend, insist, demand, urge</em>) + <strong>that</strong>, kata kerja berikutnya <strong>WAJIB BENTUK DASAR (Bare Infinitive / V1 murni)</strong> tanpa <em>-s/-es</em>, tanpa <em>is/are</em> (pakai <em>be</em>), meski subjeknya tunggal (<em>he/she/it/the government</em>)!</p>
+      <ul>
+        <li>Aktif: <em>It is imperative that <strong>the government enforce</strong> strict penalties.</em> (BUKAN <em>enforces!</em>)</li>
+        <li>Pasif: <em>We recommend that <strong>single-use cutlery be banned</strong>.</em> (BUKAN <em>is banned!</em>)</li>
+        <li>Negatif: <em>It is crucial that <strong>schools not ignore</strong> mental health.</em> (BUKAN <em>do not ignore!</em>)</li>
+      </ul>
+
+      <h4>Jebakan Grammar Maut (Unit 5)</h4>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Pasangan Jebakan</th>
+              <th>Bentuk SALAH</th>
+              <th>Bentuk BENAR &amp; Logika</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Subjunctive (Bare Infinitive)</strong></td>
+              <td><span class="tag-bad">SALAH</span> <em>It is vital that every citizen reduces waste.</em></td>
+              <td><span class="tag-ok">BENAR</span> <em>It is vital that every citizen <strong>reduce</strong> waste.</em> (Wajib V1 murni tanpa <em>-s</em>).</td>
+            </tr>
+            <tr>
+              <td><strong>Had better + V1</strong></td>
+              <td><span class="tag-bad">SALAH</span> <em>Industries had better to adopt clean energy.</em></td>
+              <td><span class="tag-ok">BENAR</span> <em>Industries <strong>had better adopt</strong> clean energy.</em> (<em>Had better</em> tidak pakai <em>to</em>).</td>
+            </tr>
+            <tr>
+              <td><strong>Ought to vs Should</strong></td>
+              <td><span class="tag-bad">SALAH</span> <em>We should to prioritize public transit.</em></td>
+              <td><span class="tag-ok">BENAR</span> <em><strong>We should prioritize</strong> / <strong>We ought to prioritize</strong>.</em></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="blk">
+      <span class="blk-num">03</span>
+      <h3>X-RAY TEKS CONTOH (LEVEL UJIAN SULIT + BEDAH KALIMAT)</h3>
+      <div class="xray-legend">
+        <strong>Legenda Highlight X-Ray:</strong>
+        <span><i class="swatch" style="background:var(--m-str)"></i> Thesis &amp; Recommendation (Pembeda Mutlak!)</span>
+        <span><i class="swatch" style="background:var(--m-grm)"></i> Subjunctive &amp; Modals of Obligation</span>
+        <span><i class="swatch" style="background:var(--m-ref)"></i> Evaluative Words (Diksi Urgensi)</span>
+      </div>
+
+      <article class="passage">
+        <h4>Curbing Fast Fashion: Why Mandatory Textile Accountability Cannot Wait</h4>
+        <p><span class="p-tag">[P1 — Thesis]</span>The global fast-fashion industry thrives on an illusion of affordability, churning out micro-trends at breakneck speed while concealing an <mark class="m-ref">astronomical</mark> environmental toll. Because voluntary corporate pledges have repeatedly failed to slow overproduction, relying on goodwill alone is no longer <mark class="m-ref">tenable</mark>; <mark class="m-str">structural intervention is urgently needed to halt this ecological hemorrhage.</mark></p>
+        <p><span class="p-tag">[P2 — Argument 1]</span>First, textile manufacturing exerts <mark class="m-ref">devastating</mark> pressure on freshwater ecosystems and climate stability. Producing a single cotton shirt consumes thousands of liters of water, while synthetic fabrics such as polyester shed millions of non-biodegradable microplastics during every wash cycle. Moreover, unsold garments are routinely incinerated or dumped in developing nations, turning pristine coastlines into toxic textile graveyards.</p>
+        <p><span class="p-tag">[P3 — Argument 2]</span>Second, the ultra-low price tags of disposable apparel mask pervasive labor exploitation. To meet <mark class="m-ref">relentless</mark> turnaround deadlines, supply chains frequently outsource production to unregulated factories where workers endure hazardous conditions and below-living wages. Treating clothing as single-use commodities therefore normalizes both environmental degradation and human indignity.</p>
+        <p><span class="p-tag">[P4 — Recommendation]</span>Given these <mark class="m-ref">undeniable</mark> harms, <mark class="m-str"><mark class="m-grm">it is imperative that governments enact</mark> Extended Producer Responsibility laws requiring fashion brands to finance textile recycling and disclose supply-chain wages transparently.</mark> Simultaneously, <mark class="m-grm">consumers ought to reject</mark> impulse buying, prioritize durable second-hand garments, and hold corporations accountable through informed purchasing choices. <mark class="m-grm">We had better dismantle</mark> the culture of disposable fashion today before the planet absorbs <mark class="m-ref">irreversible</mark> damage.</p>
+      </article>
+
+      <h4>Bedah X-Ray Teks</h4>
+      <ul>
+        <li><strong>Kenapa 100% Hortatory?</strong> P4 adalah <strong>Recommendation</strong> murni yang penuh seruan aksi konkret: Subjunctive (<em>it is imperative that governments <strong>enact</strong></em>), Modal saran moral (<em>consumers <strong>ought to</strong> reject</em>), dan peringatan mendesak (<em>We <strong>had better</strong> dismantle</em>).</li>
+        <li><strong>Evaluative Words:</strong> <em>astronomical, tenable, devastating, relentless, undeniable, irreversible</em> — kata-kata bermuatan nilai kuat untuk menggugah urgensi pembaca.</li>
+      </ul>
+    </div>
+
+    <div class="blk">
+      <span class="blk-num">04</span>
+      <h3>RADAR SOAL HOTS READING COMPREHENSION (TACTICAL GUIDE)</h3>
+      <ol>
+        <li><strong>Jebakan "Should" di Tengah Argumen:</strong> Jangan langsung menebak Hortatory hanya karena melihat kata <em>should</em> di Paragraf 2! Selalu cek <strong>Paragraf Terakhir</strong>: apakah ia merangkum kebenaran (Reiteration &rarr; Analytical) atau memerintah/menyarankan aksi nyata (Recommendation &rarr; Hortatory)?</li>
+        <li><strong>Target Audience:</strong> Di P4, penulis menyerukan aksi kepada <em>governments</em> DAN <em>consumers</em>. Jadi audiensnya adalah <strong>policymakers and the general public</strong>, bukan hanya pemilik pabrik.</li>
+        <li><strong>Author's Tone:</strong> Diksi <em>urgently needed, devastating, imperative, had better dismantle</em> menunjukkan tone <strong>Urgent, Advocating, &amp; Critical</strong>.</li>
+      </ol>
+    </div>
+
+    <div class="blk">
+      <span class="blk-num">05</span>
+      <h3>BANK KOSAKATA &amp; SINONIM HOTS UNIT 5</h3>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Kata di Teks</th>
+              <th>Sinonim / Parafrasa Soal</th>
+              <th>Arti Kontekstual</th>
+              <th>Contoh Pemakaian</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Curbing</strong></td><td>Restraining / limiting / checking</td><td>Mengekang / membatasi</td><td><em>Policies aimed at curbing carbon emissions.</em></td></tr>
+            <tr><td><strong>Breakneck</strong></td><td>Recklessly fast / rapid</td><td>Sangat cepat &amp; berbahaya</td><td><em>Trends evolve at breakneck speed.</em></td></tr>
+            <tr><td><strong>Tenable</strong></td><td>Defensible / sustainable / viable</td><td>Dapat dipertahankan</td><td><em>Voluntary guidelines are no longer tenable.</em></td></tr>
+            <tr><td><strong>Hemorrhage</strong></td><td>Severe loss / massive drain</td><td>Kebocoran/kerusakan masif</td><td><em>Halting the ecological hemorrhage.</em></td></tr>
+            <tr><td><strong>Incinerated</strong></td><td>Burned completely</td><td>Dibakar habis</td><td><em>Unsold stock is often incinerated.</em></td></tr>
+            <tr><td><strong>Pervasive</strong></td><td>Widespread / entrenched</td><td>Meluas / mengakar</td><td><em>Pervasive labor violations in sweatshops.</em></td></tr>
+            <tr><td><strong>Relentless</strong></td><td>Unceasing / harsh / unforgiving</td><td>Tak kenal lelah / kejam</td><td><em>Relentless production quotas exhaust workers.</em></td></tr>
+            <tr><td><strong>Hazardous</strong></td><td>Dangerous / perilous</td><td>Berbahaya</td><td><em>Exposure to hazardous chemical dyes.</em></td></tr>
+            <tr><td><strong>Imperative</strong></td><td>Essential / urgent / mandatory</td><td>Sangat mendesak / wajib</td><td><em>It is imperative that laws be enforced.</em></td></tr>
+            <tr><td><strong>Enact</strong></td><td>Pass into law / legislate</td><td>Mengesahkan (undang-undang)</td><td><em>Parliament must enact stricter labor codes.</em></td></tr>
+            <tr><td><strong>Disclose</strong></td><td>Reveal / make transparent</td><td>Mengungkapkan secara terbuka</td><td><em>Brands must disclose factory conditions.</em></td></tr>
+            <tr><td><strong>Durable</strong></td><td>Long-lasting / sturdy</td><td>Tahan lama</td><td><em>Investing in durable garments reduces waste.</em></td></tr>
+            <tr><td><strong>Dismantle</strong></td><td>Deconstruct / abolish / break down</td><td>Membongkar / menghentikan</td><td><em>We must dismantle wasteful habits.</em></td></tr>
+            <tr><td><strong>Irreversible</strong></td><td>Permanent / unchangeable</td><td>Tak dapat dipulihkan</td><td><em>Preventing irreversible ecosystem collapse.</em></td></tr>
+            <tr><td><strong>Accountable</strong></td><td>Responsible / answerable</td><td>Bertanggung jawab</td><td><em>Holding polluters legally accountable.</em></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="blk">
+      <span class="blk-num">06</span>
+      <h3>DAFTAR JEBAKAN PENGECOH (DISTRACTOR RADAR)</h3>
+      <ol>
+        <li><strong>Menganggap Penulis Memuji "Voluntary Pledges":</strong> P1 justru menyatakan janji sukarela perusahaan telah <em>repeatedly failed</em>.</li>
+        <li><strong>Menyempitkan Solusi (Too Narrow):</strong> Opsi yang bilang penulis <em>hanya</em> menyalahkan konsumen SALAH; P4 menuntut aksi dari pemerintah (regulasi) DAN konsumen.</li>
+        <li><strong>Jebakan Subjunctive di Soal Grammar:</strong> Siswa memilih <em>"It is imperative that the government enacts..."</em> karena merasa subjek tunggal butuh <em>-s</em>. Ingat aturan Subjunctive: wajib V1 murni (<em>enact</em>)!</li>
+        <li><strong>Tertukar Analytical vs Hortatory:</strong> Memilih tujuan <em>"to merely explain how polyester is made"</em> (terlalu netral/eksplanatif), padahal teks jelas-jelas mengadvokasi perubahan kebijakan.</li>
+      </ol>
+    </div>
+
+    <div class="blk">
+      <span class="blk-num">07</span>
+      <h3>5 SOAL LATIHAN "BOSS LEVEL" (HOTS + MCMA) &amp; BEDAH ELIMINASI</h3>
+
+      <div class="q-item">
+        <div class="q-meta"><span class="q-badge mcma">[MCMA - Pilih Lebih Dari 1]</span><span class="q-badge">Pilih SEMUA pernyataan yang tepat</span></div>
+        <div class="q-stem">1. According to the passage, which actions or views does the author advocate?</div>
+        <ul class="q-opts">
+          <li><strong>A.</strong> Governments should pass binding laws forcing fashion companies to fund textile recycling.</li>
+          <li><strong>B.</strong> Voluntary corporate sustainability pledges are sufficient to solve fast-fashion pollution.</li>
+          <li><strong>C.</strong> Consumers should shift away from impulse shopping toward longer-lasting or second-hand clothing.</li>
+          <li><strong>D.</strong> Fashion brands must be legally required to report worker wages openly.</li>
+          <li><strong>E.</strong> Developing nations should import more unsold synthetic garments to boost local economies.</li>
+        </ul>
+        <details class="q-key">
+          <summary>Lihat Kunci &amp; Bedah Eliminasi</summary>
+          <div class="q-key-body">
+            <p><strong>Kunci: A, C, D</strong></p>
+            <ul>
+              <li><strong>A (BENAR):</strong> P4 <em>"enact Extended Producer Responsibility laws requiring fashion brands to finance textile recycling."</em></li>
+              <li><strong>B (SALAH — Contradictory):</strong> P1 <em>"voluntary corporate pledges have repeatedly failed."</em></li>
+              <li><strong>C (BENAR):</strong> P4 <em>"reject impulse buying, prioritize durable second-hand garments."</em></li>
+              <li><strong>D (BENAR):</strong> P4 <em>"disclose supply-chain wages transparently."</em></li>
+              <li><strong>E (SALAH — Contradictory):</strong> Pembuangan tekstil justru merusak pantai negara berkembang.</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+
+      <div class="q-item">
+        <div class="q-meta"><span class="q-badge">[PG Biasa]</span><span class="q-badge">Purpose &amp; Genre</span></div>
+        <div class="q-stem">2. What makes this text definitively a Hortatory Exposition rather than an Analytical Exposition?</div>
+        <ul class="q-opts">
+          <li><strong>A.</strong> It uses causal conjunctions like <em>because</em> and <em>therefore</em>.</li>
+          <li><strong>B.</strong> It presents two distinct arguments about environment and labor.</li>
+          <li><strong>C.</strong> Its closing paragraph issues explicit policy and behavioral recommendations using urgency modals and subjunctive mood.</li>
+          <li><strong>D.</strong> It begins with a thesis statement introducing a controversial issue.</li>
+          <li><strong>E.</strong> It employs passive voice to describe textile incineration.</li>
+        </ul>
+        <details class="q-key">
+          <summary>Lihat Kunci &amp; Bedah Eliminasi</summary>
+          <div class="q-key-body">
+            <p><strong>Kunci: C</strong></p>
+            <ul>
+              <li><strong>C (BENAR):</strong> Pembeda mutlak Analytical vs Hortatory adalah paragraf penutup (Recommendation dengan seruan aksi).</li>
+              <li><strong>A, B, D, E (SALAH):</strong> Semuanya dimiliki oleh Analytical DAN Hortatory.</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+
+      <div class="q-item">
+        <div class="q-meta"><span class="q-badge">[PG Biasa]</span><span class="q-badge">Inference &amp; Tone</span></div>
+        <div class="q-stem">3. Which pair of adjectives best describes the author's tone in the passage?</div>
+        <ul class="q-opts">
+          <li><strong>A.</strong> Detached and indifferent</li>
+          <li><strong>B.</strong> Urgent and advocating</li>
+          <li><strong>C.</strong> Humorous and lighthearted</li>
+          <li><strong>D.</strong> Nostalgic and sentimental</li>
+          <li><strong>E.</strong> Optimistic and congratulatory</li>
+        </ul>
+        <details class="q-key">
+          <summary>Lihat Kunci &amp; Bedah Eliminasi</summary>
+          <div class="q-key-body">
+            <p><strong>Kunci: B</strong></p>
+            <ul>
+              <li><strong>B (BENAR):</strong> <em>Urgent</em> (mendesak) dan <em>advocating</em> (mengadvokasi perubahan).</li>
+              <li><strong>A, C, D, E (SALAH — Tone Mismatch).</strong></li>
+            </ul>
+          </div>
+        </details>
+      </div>
+
+      <div class="q-item">
+        <div class="q-meta"><span class="q-badge">[PG Biasa]</span><span class="q-badge">Vocab-in-Context</span></div>
+        <div class="q-stem">4. In Paragraph 1, the word <em>"tenable"</em> is closest in meaning to ______, and in Paragraph 4, <em>"enact"</em> means ______.</div>
+        <ul class="q-opts">
+          <li><strong>A.</strong> profitable — repeal</li>
+          <li><strong>B.</strong> sustainable — legislate</li>
+          <li><strong>C.</strong> fashionable — ignore</li>
+          <li><strong>D.</strong> affordable — outsource</li>
+          <li><strong>E.</strong> illegal — finance</li>
+        </ul>
+        <details class="q-key">
+          <summary>Lihat Kunci &amp; Bedah Eliminasi</summary>
+          <div class="q-key-body">
+            <p><strong>Kunci: B</strong></p>
+            <ul>
+              <li><strong>B (BENAR):</strong> <em>Tenable</em> = dapat dipertahankan/berkelanjutan (<em>sustainable/defensible</em>); <em>enact</em> = mengesahkan menjadi hukum (<em>legislate</em>).</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+
+      <div class="q-item">
+        <div class="q-meta"><span class="q-badge">[PG Biasa]</span><span class="q-badge">Grammar-in-Context: Subjunctive &amp; Modals</span></div>
+        <div class="q-stem">5. Which sentence is grammatically CORRECT?</div>
+        <ul class="q-opts">
+          <li><strong>A.</strong> It is essential that every fashion brand discloses its factory wage records.</li>
+          <li><strong>B.</strong> Consumers had better to boycott companies that incinerate unsold clothes.</li>
+          <li><strong>C.</strong> The environmental council recommends that single-use synthetic packaging be restricted.</li>
+          <li><strong>D.</strong> Governments ought enact strict penalties against toxic textile dumping.</li>
+          <li><strong>E.</strong> It is imperative that the factory does not violates safety standards.</li>
+        </ul>
+        <details class="q-key">
+          <summary>Lihat Kunci &amp; Bedah Eliminasi</summary>
+          <div class="q-key-body">
+            <p><strong>Kunci: C</strong></p>
+            <ul>
+              <li><strong>C (BENAR):</strong> Subjunctive pasif sempurna: <em>recommends that [subject] <strong>be + V3</strong></em>.</li>
+              <li><strong>A (SALAH):</strong> Harusnya <em>disclose</em> (tanpa <em>-s</em>). <strong>B (SALAH):</strong> <em>Had better</em> tanpa <em>to</em>. <strong>D (SALAH):</strong> <em>Ought</em> wajib pakai <em>to</em> (<em>ought to enact</em>). <strong>E (SALAH):</strong> Subjunctive negatif = <em>not violate</em> (tanpa <em>does</em> dan tanpa <em>-s</em>).</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PENUTUP: DUEL MAUT, KAMUS 30 TONE & CHEAT SHEET ==================== -->
+  <section class="unit-sec" id="u6">
+    <div class="unit-head">
+      <div>
+        <span class="kicker">PENUTUP WAJIB &middot; SENJATA PAMUNGKAS ASAS, AKM &amp; UTBK-SNBT</span>
+        <h2>DUEL MAUT, KAMUS 30 TONE &amp; CHEAT SHEET ELIMINASI</h2>
+        <p class="unit-focus">Referensi Cepat Anti-Tertukar untuk Penguasaan 100% Soal Reading &amp; Grammar Level Tinggi</p>
+      </div>
+      <label class="done-check"><input type="checkbox" data-done="u6"> Sudah Paham</label>
+    </div>
+
+    <div class="blk">
+      <span class="blk-num">P1</span>
+      <h3>TABEL DUEL MAUT (HEAD-TO-HEAD ANTI-TERTUKAR)</h3>
+
+      <h4>Duel 1: Analytical Exposition vs. Hortatory Exposition</h4>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Aspek Pembeda</th>
+              <th>Analytical Exposition</th>
+              <th>Hortatory Exposition</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Tujuan Komunikatif</strong></td>
+              <td>Meyakinkan pembaca bahwa suatu isu itu <strong>BENAR / PENTING</strong> (<em>What IS the case</em>).</td>
+              <td>Memengaruhi/mendesak pembaca agar <strong>MELAKUKAN / MENGHENTIKAN</strong> sesuatu (<em>What SHOULD be done</em>).</td>
+            </tr>
+            <tr>
+              <td><strong>Paragraf Penutup</strong></td>
+              <td><strong>Reiteration:</strong> Menegaskan ulang Thesis tanpa menyuruh bertindak.</td>
+              <td><strong>Recommendation:</strong> Saran/desakan aksi konkret bagi pembaca atau otoritas.</td>
+            </tr>
+            <tr>
+              <td><strong>Ciri Bahasa Khas</strong></td>
+              <td>Relational verbs (<em>constitutes, proves</em>), Passive Voice objektif, Causal Conjunctions.</td>
+              <td>Modals of Obligation (<em>must, should, ought to, had better</em>), Subjunctive (<em>It is imperative that...</em>), Evaluative words mendesak.</td>
+            </tr>
+            <tr>
+              <td><strong>Contoh 1 Paragraf Penutup Pembanding</strong></td>
+              <td><em>"In conclusion, owing to its proven impact on neural flexibility and focus, bilingual education undeniably remains a vital pillar of cognitive development."</em></td>
+              <td><em>"Therefore, it is imperative that school districts integrate bilingual curricula immediately, and parents ought to encourage dual-language reading at home."</em></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h4 style="margin-top:20px">Duel 2: Descriptive Text vs. Report Text</h4>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Aspek Pembeda</th>
+              <th>Descriptive Text</th>
+              <th>Report Text</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Objek Bahasan</strong></td>
+              <td><strong>Spesifik / Tunggal / Unik</strong> (<em>Wae Rebo Village, My Komodo Trip Site, Borobudur Temple</em>).</td>
+              <td><strong>Umum / Kategori / Kelas Ilmiah</strong> (<em>Traditional Villages, Komodo Dragons, Coral Reefs</em>).</td>
+            </tr>
+            <tr>
+              <td><strong>Struktur</strong></td>
+              <td><strong>Identification &rarr; Description.</strong></td>
+              <td><strong>General Classification &rarr; Description</strong> (fakta ilmiah).</td>
+            </tr>
+            <tr>
+              <td><strong>Gaya Bahasa</strong></td>
+              <td>Evokatif, kaya <strong>5 Sensory Imagery</strong>, opini estetis (<em>breathtaking, serene, velvety</em>).</td>
+              <td>Objektif, netral, terminologi ilmiah/taksonomi, tanpa opini emosional.</td>
+            </tr>
+            <tr>
+              <td><strong>Contoh 1 Paragraf Pembanding</strong></td>
+              <td><em>"Perched in the misty Flores highlands, Wae Rebo welcomes travelers with velvety morning fog and the earthy aroma of freshly roasted arabica coffee."</em></td>
+              <td><em>"Montane rainforests are highland ecosystems located above 1,000 meters. They are characterized by lower temperatures, high humidity, and dense bryophyte coverage."</em></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="blk">
+      <span class="blk-num">P2</span>
+      <h3>KAMUS TONE &amp; ATTITUDE PENULIS (30 KATA WAJIB HAFAL)</h3>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Kata Tone</th>
+              <th>Arti &amp; Nuansa</th>
+              <th>Ciri Kalimat di Teks</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>1. Objective</strong></td><td>Netral, berbasis fakta tanpa bias</td><td>Data statistik, passive voice, minim kata sifat emosional.</td></tr>
+            <tr><td><strong>2. Analytical</strong></td><td>Kritis, mengurai sebab-akibat secara logis</td><td><em>Consequently, stems from, empirical evidence demonstrates.</em></td></tr>
+            <tr><td><strong>3. Cautionary</strong></td><td>Memperingatkan bahaya secara terukur</td><td><em>Hazards, risks, sobering reality, pitfalls to avoid.</em></td></tr>
+            <tr><td><strong>4. Persuasive</strong></td><td>Meyakinkan dengan argumen kuat</td><td><em>Undeniably, compelling reason, it is evident that.</em></td></tr>
+            <tr><td><strong>5. Advocating</strong></td><td>Mendukung/memperjuangkan aksi/kebijakan</td><td><em>Must enact, urge policymakers, championing reform.</em></td></tr>
+            <tr><td><strong>6. Urgent</strong></td><td>Mendesak, tidak bisa ditunda lagi</td><td><em>Cannot wait, tipping point, immediate intervention.</em></td></tr>
+            <tr><td><strong>7. Critical</strong></td><td>Menilai tajam kelemahan/kesalahan</td><td><em>Flawed, shortsighted, fails to address, inadequate.</em></td></tr>
+            <tr><td><strong>8. Skeptical</strong></td><td>Ragu secara rasional, tidak mudah percaya</td><td><em>Questionable claims, lacks verification, allegedly.</em></td></tr>
+            <tr><td><strong>9. Cynical</strong></td><td>Sinis, menganggap motif orang egois</td><td><em>Merely a PR stunt, disguised greed, hollow promises.</em></td></tr>
+            <tr><td><strong>10. Sarcastic</strong></td><td>Menyindir tajam (makna kebalikan)</td><td>Pujian berlebihan untuk hal yang jelas-jelas buruk.</td></tr>
+            <tr><td><strong>11. Mocking</strong></td><td>Mengejek / meremehkan dengan cemooh</td><td><em>Absurd, laughable, childish delusion.</em></td></tr>
+            <tr><td><strong>12. Dismissive</strong></td><td>Menganggap sepele / menolak mentah-mentah</td><td><em>Merely superstition, not worth considering.</em></td></tr>
+            <tr><td><strong>13. Alarmist</strong></td><td>Panik berlebihan, melebih-lebihkan ancaman</td><td><em>Total annihilation, doomed forever, no hope left.</em></td></tr>
+            <tr><td><strong>14. Fatalistic</strong></td><td>Pasrah, merasa nasib tak bisa diubah</td><td><em>Inevitably doomed, powerless to resist.</em></td></tr>
+            <tr><td><strong>15. Empathetic</strong></td><td>Peka, memahami penderitaan pihak lain</td><td><em>Endure hardship, human dignity, compassionate view.</em></td></tr>
+            <tr><td><strong>16. Sympathetic</strong></td><td>Menaruh simpati / dukungan emosional</td><td><em>Unfortunate victims, deserves understanding.</em></td></tr>
+            <tr><td><strong>17. Reverent</strong></td><td>Penuh rasa hormat mendalam</td><td><em>Sacred, timeless wisdom, profound reverence.</em></td></tr>
+            <tr><td><strong>18. Appreciative</strong></td><td>Menghargai keindahan atau jasa</td><td><em>Harmonious, remarkable craftsmanship, serene beauty.</em></td></tr>
+            <tr><td><strong>19. Nostalgic</strong></td><td>Merindukan masa lalu yang indah</td><td><em>Bygone era, cherished memories of simpler days.</em></td></tr>
+            <tr><td><strong>20. Melancholic</strong></td><td>Sedih mendalam, murung</td><td><em>Fading echoes, quiet sorrow, lingering loss.</em></td></tr>
+            <tr><td><strong>21. Optimistic</strong></td><td>Penuh harapan positif ke depan</td><td><em>Promising horizon, bright potential, achievable.</em></td></tr>
+            <tr><td><strong>22. Pragmatic</strong></td><td>Praktis, realistis, fokus solusi nyata</td><td><em>Feasible steps, practical compromise, workable plan.</em></td></tr>
+            <tr><td><strong>23. Ambivalent</strong></td><td>Mendua (melihat sisi pro dan kontra seimbang)</td><td><em>On one hand... yet on the other hand, mixed feelings.</em></td></tr>
+            <tr><td><strong>24. Indifferent</strong></td><td>Masa bodoh, tidak peduli</td><td><em>Matters little, makes no difference either way.</em></td></tr>
+            <tr><td><strong>25. Condescending</strong></td><td>Merendahkan, merasa lebih pintar/tinggi</td><td><em>As any simpleton should know, pathetically naive.</em></td></tr>
+            <tr><td><strong>26. Didactic</strong></td><td>Menggurui / berniat mengajarkan moral</td><td><em>True mastery lies in..., this teaches us that...</em></td></tr>
+            <tr><td><strong>27. Informative</strong></td><td>Memberi informasi jelas dan terstruktur</td><td>Definisi, klasifikasi, penjelasan mekanisme.</td></tr>
+            <tr><td><strong>28. Provocative</strong></td><td>Memancing perdebatan / menggugah pikiran</td><td>Pertanyaan tajam, menantang konsensus umum.</td></tr>
+            <tr><td><strong>29. Somber</strong></td><td>Serius, suram, penuh keprihatinan</td><td><em>Grim reality, heavy toll, sobering tragedy.</em></td></tr>
+            <tr><td><strong>30. Whimsical</strong></td><td>Imajinatif, ringan, penuh keajaiban</td><td>Diksi magis, humor halus dalam fantasi.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="blk">
+      <span class="blk-num">P3</span>
+      <h3>CHEAT SHEET ELIMINASI CEPAT READING HOTS (SAAT WAKTU MEPET)</h3>
+      <ol>
+        <li><strong>Rumus Coret Kata Ekstrem (The Extreme Word Rule):</strong> Jika opsi mengandung <em>always, never, solely, completely, impossible, every single, the only way</em> &rarr; <strong>90% SALAH</strong>, kecuali teks benar-benar memakai kata se-ekstrem itu.</li>
+        <li><strong>Rumus "Benar di Dunia Nyata &ne; Benar di Teks":</strong> Jangan pakai pengetahuan luar! Jika sebuah opsi terdengar sangat bijak dan benar secara umum, tapi <strong>tidak ada bukti kalimatnya di teks</strong> &rarr; langsung CORET (<em>Out of Context</em>).</li>
+        <li><strong>Rumus Kontras = Inti (The Pivot Rule):</strong> Di teks panjang, cari kata <em>However, Yet, Rather, Instead, Despite, Although</em>. Kalimat tepat <strong>setelah</strong> kata kontras hampir selalu menjadi lokasi Thesis, Main Idea, atau jawaban Inference.</li>
+        <li><strong>Rumus Cek Paragraf Akhir untuk Genre:</strong> Bingung membedakan Analytical vs Hortatory? Loncat langsung ke paragraf terakhir. Ada <em>must / should / ought to / had better / imperative that</em> + aksi nyata? &rarr; <strong>Hortatory</strong>. Cuma merangkum kebenaran Thesis? &rarr; <strong>Analytical</strong>.</li>
+        <li><strong>Rumus Parafrasa = Kunci Jawaban:</strong> Di soal UTBK/HOTS, opsi yang <strong>menyalin persis (copy-paste)</strong> kata-kata dari teks sering kali adalah <strong>JEBAKAN</strong> (biasanya diubah sedikit maknanya atau dibalik sebab-akibatnya). Jawaban benar hampir selalu berupa <strong>parafrasa/sinonim</strong> dari kalimat bukti di teks.</li>
+      </ol>
+    </div>
+  </section>
 
   <footer>
-    <span class="label">Portal Belajar ASAS / <span id="f-code"></span></span>
-    <a class="label" href="#top">Ke atas &uarr;</a>
+    <span>Bahasa Inggris XI (Unit 1–5 + Penutup HOTS) &middot; Portal Belajar ASAS</span>
+    <a href="index.html">&larr; Kembali ke Portal Utama</a>
   </footer>
 </div>
 
 <script>
 (function () {
-  'use strict';
-  var root = document.documentElement;
-  root.style.setProperty('--al', MAPEL.al);
-  root.style.setProperty('--ad', MAPEL.ad);
-  document.getElementById('m-code').textContent = MAPEL.num + ' / ' + MAPEL.code;
-  document.getElementById('f-code').textContent = MAPEL.code;
-  document.getElementById('m-name').textContent = MAPEL.name;
+  var THEME_KEY = 'asas.theme';
+  var DONE_KEY = 'asas.kisi.big.v1';
+  var html = document.documentElement;
+  var themeBtn = document.getElementById('theme-btn');
+  var progText = document.getElementById('prog-text');
+  var tabs = document.querySelectorAll('.tab-btn');
+  var secs = document.querySelectorAll('.unit-sec');
+  var checks = document.querySelectorAll('[data-done]');
 
-  var KEY = 'asas.kisi.' + MAPEL.id;
-  var done = {};
-  try { done = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
-  function save() { try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {} }
-  function pid(bab, poin) { return bab + '::' + poin; }
+  function syncThemeLabel() {
+    themeBtn.textContent = html.getAttribute('data-theme') === 'dark' ? 'Mode Terang' : 'Mode Gelap';
+  }
+  syncThemeLabel();
 
-  var list = document.getElementById('list');
-  var q = document.getElementById('q');
+  themeBtn.addEventListener('click', function () {
+    var next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    html.setAttribute('data-theme', next);
+    try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+    syncThemeLabel();
+  });
 
-  function render() {
-    var term = q.value.trim().toLowerCase();
-    list.innerHTML = '';
-    var shown = 0;
-
-    KISI.forEach(function (b, i) {
-      var poin = b.poin || [];
-      var matchBab = !term || b.bab.toLowerCase().indexOf(term) !== -1;
-      var visible = matchBab ? poin : poin.filter(function (p) { return p.toLowerCase().indexOf(term) !== -1; });
-      if (!matchBab && !visible.length) return;
-      shown++;
-
-      var d = poin.filter(function (p) { return done[pid(b.bab, p)]; }).length;
-      var sec = document.createElement('section');
-      sec.className = 'bab';
-
-      var head = document.createElement('div'); head.className = 'bab-head';
-      var h2 = document.createElement('h2'); h2.textContent = String(i + 1).padStart(2, '0') + '. ' + b.bab;
-      var pr = document.createElement('span'); pr.className = 'bab-prog'; pr.textContent = d + '/' + poin.length;
-      head.appendChild(h2); head.appendChild(pr); sec.appendChild(head);
-
-      var ul = document.createElement('ul'); ul.className = 'poin';
-      visible.forEach(function (p, j) {
-        var id = pid(b.bab, p);
-        var li = document.createElement('li'); if (done[id]) li.className = 'done';
-        var cb = document.createElement('input');
-        cb.type = 'checkbox'; cb.className = 'chk'; cb.id = 'p' + i + '-' + j; cb.checked = !!done[id];
-        cb.addEventListener('change', function () {
-          if (cb.checked) done[id] = 1; else delete done[id];
-          save(); render();
-        });
-        var lb = document.createElement('label'); lb.htmlFor = cb.id; lb.textContent = p;
-        li.appendChild(cb); li.appendChild(lb); ul.appendChild(li);
-      });
-      sec.appendChild(ul);
-
-      if (b.catatan) {
-        var c = document.createElement('div'); c.className = 'catatan';
-        var cl = document.createElement('span'); cl.className = 'label'; cl.textContent = 'Catatan';
-        c.appendChild(cl); c.appendChild(document.createTextNode(b.catatan));
-        sec.appendChild(c);
-      }
-      list.appendChild(sec);
+  tabs.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var id = btn.getAttribute('data-tab');
+      tabs.forEach(function (b) { b.classList.toggle('active', b === btn); });
+      secs.forEach(function (s) { s.classList.toggle('active', s.id === id); });
+      window.scrollTo(0, 0);
     });
-
-    if (!shown) {
-      var e = document.createElement('div'); e.className = 'empty';
-      e.textContent = KISI.length ? 'Tidak ada hasil untuk "' + q.value + '".' : 'Belum ada kisi-kisi.';
-      list.appendChild(e);
-    }
-    summary();
-  }
-
-  function summary() {
-    var total = 0, d = 0;
-    KISI.forEach(function (b) { (b.poin || []).forEach(function (p) { total++; if (done[pid(b.bab, p)]) d++; }); });
-    var pct = total ? Math.round(d / total * 100) : 0;
-    document.getElementById('m-bab').textContent = String(KISI.length).padStart(2, '0');
-    document.getElementById('m-done').textContent = d + '/' + total;
-    document.getElementById('m-pct').textContent = pct + '%';
-    document.getElementById('top').style.setProperty('--p', pct + '%');
-  }
-
-  q.addEventListener('input', render);
-  document.getElementById('reset').addEventListener('click', function () {
-    if (confirm('Hapus semua centang untuk ' + MAPEL.name + '?')) { done = {}; save(); render(); }
   });
 
-  function themeLabel() {
-    var dark = root.getAttribute('data-theme') === 'dark';
-    document.getElementById('theme-text').textContent = dark ? 'Gelap' : 'Terang';
-    document.getElementById('theme-toggle').setAttribute('aria-pressed', String(dark));
-  }
-  document.getElementById('theme-toggle').addEventListener('click', function () {
-    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-    root.setAttribute('data-theme', next);
-    try { localStorage.setItem('asas.theme', next); } catch (e) {}
-    themeLabel();
-  });
+  var doneMap = {};
+  try { doneMap = JSON.parse(localStorage.getItem(DONE_KEY)) || {}; } catch (e) {}
 
-  themeLabel();
-  render();
+  function refreshDoneUI() {
+    var count = 0;
+    checks.forEach(function (chk) {
+      var k = chk.getAttribute('data-done');
+      var ok = !!doneMap[k];
+      chk.checked = ok;
+      if (ok) count++;
+      var tb = document.querySelector('.tab-btn[data-tab="' + k + '"]');
+      if (tb) tb.classList.toggle('done', ok);
+    });
+    progText.textContent = count + '/6 Paham';
+  }
+
+  checks.forEach(function (chk) {
+    chk.addEventListener('change', function () {
+      var k = chk.getAttribute('data-done');
+      if (chk.checked) doneMap[k] = true; else delete doneMap[k];
+      try { localStorage.setItem(DONE_KEY, JSON.stringify(doneMap)); } catch (e) {}
+      refreshDoneUI();
+    });
+  });
+  refreshDoneUI();
 })();
 </script>
 </body>
